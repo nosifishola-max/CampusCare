@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<!--
+  CampusCare — sos.html
+  Purpose: Emergency SOS page. Displays a large one-tap SOS button,
+  emergency contact cards, safety tips, and logs SOS history to localStorage.
+  Requires confirmation modal before sending alert.
+-->
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emergency SOS — CampusCare</title>
+  <link rel="icon" type="image/png" href="https://www.image2url.com/r2/default/images/1782668249030-e024aab3-a032-416f-8cac-4a9b6c787738.jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="pageLoader" class="page-loader">
+  <img src="https://www.image2url.com/r2/default/images/1782668249030-e024aab3-a032-416f-8cac-4a9b6c787738.jpeg" alt="" style="height:48px;border-radius:10px;" />
+  <div class="spinner dark"></div>
+</div>
+
+<nav class="navbar">
+  <div class="container">
+    <a class="navbar-brand" href="dashboard.html">
+      <img src="https://www.image2url.com/r2/default/images/1782668249030-e024aab3-a032-416f-8cac-4a9b6c787738.jpeg" alt="CampusCare Logo" />
+      <span class="brand-name">Campus<span>Care</span></span>
+    </a>
+    <ul class="navbar-nav">
+      <li><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+      <li><a class="nav-link" href="welfare.html">Welfare</a></li>
+      <li><a class="nav-link" href="report.html">Report</a></li>
+    </ul>
+    <div class="navbar-actions">
+      <button class="theme-toggle"><i class="fas fa-moon"></i></button>
+      <div id="navUserChip"></div>
+      <button class="btn btn-ghost btn-sm" data-logout><i class="fas fa-sign-out-alt"></i></button>
+    </div>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-nav">
+  <a class="nav-link" href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a>
+  <a class="nav-link active" href="sos.html"><i class="fas fa-exclamation-circle"></i> Emergency SOS</a>
+  <a class="nav-link" href="welfare.html"><i class="fas fa-hands-helping"></i> Welfare Request</a>
+  <a class="nav-link" href="report.html"><i class="fas fa-flag"></i> Report Issue</a>
+  <button class="theme-toggle" style="width:auto;padding:10px 16px;border-radius:8px;justify-content:flex-start;gap:10px;font-size:.9rem;font-weight:600;"><i class="fas fa-moon"></i> Toggle Dark Mode</button>
+  <button class="btn btn-ghost" data-logout><i class="fas fa-sign-out-alt"></i> Logout</button>
+</div>
+
+<main class="sos-page">
+  <div class="sos-center">
+
+    <!-- Header -->
+    <div class="fade-in-up">
+      <div style="display:inline-flex;align-items:center;gap:8px;background:var(--red-light);color:var(--red);padding:6px 16px;border-radius:999px;font-size:.82rem;font-weight:700;margin-bottom:20px;">
+        <span style="width:8px;height:8px;background:var(--red);border-radius:50%;animation:pulse-dot 1.5s infinite;"></span>
+        Emergency Response System Active
+      </div>
+      <h1 style="color:var(--text);margin-bottom:10px;">Emergency SOS</h1>
+      <p>In danger or need urgent help? Press the SOS button below. Campus emergency teams will be alerted immediately.</p>
+    </div>
+
+    <!-- SOS Type Selector -->
+    <div style="background:var(--white);border-radius:var(--radius-lg);padding:20px;box-shadow:var(--shadow);margin:28px 0 20px;text-align:left;">
+      <label class="form-label" style="margin-bottom:10px;display:block;">Emergency Type (optional)</label>
+      <div class="type-grid" style="grid-template-columns:repeat(3,1fr);">
+        <button class="type-btn selected" id="sosType" data-type="General Emergency"><i class="fas fa-exclamation-triangle"></i> General</button>
+        <button class="type-btn" data-type="Medical Emergency"><i class="fas fa-heartbeat"></i> Medical</button>
+        <button class="type-btn" data-type="Security Threat"><i class="fas fa-shield-alt"></i> Security</button>
+        <button class="type-btn" data-type="Fire Emergency"><i class="fas fa-fire"></i> Fire</button>
+        <button class="type-btn" data-type="Harassment"><i class="fas fa-user-shield"></i> Harassment</button>
+        <button class="type-btn" data-type="Mental Health Crisis"><i class="fas fa-brain"></i> Mental Health</button>
+      </div>
+      <div style="margin-top:14px;">
+        <input type="text" class="form-control" id="sosLocation" placeholder="Your current location (e.g. Library, Block C...)" />
+      </div>
+    </div>
+
+    <!-- Big SOS Button -->
+    <div class="sos-btn-wrap">
+      <div class="sos-ring"></div>
+      <div class="sos-ring sos-ring-2"></div>
+      <button class="sos-button" id="sosBtn" aria-label="Send SOS Alert">
+        <i class="fas fa-exclamation-circle"></i>
+        SOS
+      </button>
+    </div>
+
+    <p style="font-size:.85rem;color:var(--text-muted);margin-bottom:32px;">Hold to confirm — tap to send emergency alert</p>
+
+    <!-- Emergency Contacts -->
+    <h3 style="color:var(--text);margin-bottom:16px;text-align:left;">Emergency Contacts</h3>
+    <div class="sos-contacts">
+      <div class="sos-contact-card">
+        <div class="c-icon">🚨</div>
+        <div class="c-name">Campus Security</div>
+        <a class="c-num" href="tel:08001234567">0800-123-4567</a>
+        <div class="c-desc">24/7 on-campus security</div>
+      </div>
+      <div class="sos-contact-card">
+        <div class="c-icon">🏥</div>
+        <div class="c-name">Medical Centre</div>
+        <a class="c-num" href="tel:08001234568">0800-123-4568</a>
+        <div class="c-desc">Campus clinic & emergency</div>
+      </div>
+      <div class="sos-contact-card">
+        <div class="c-icon">🚒</div>
+        <div class="c-name">Fire Service</div>
+        <a class="c-num" href="tel:112">112</a>
+        <div class="c-desc">National fire emergency</div>
+      </div>
+      <div class="sos-contact-card">
+        <div class="c-icon">🚔</div>
+        <div class="c-name">Police</div>
+        <a class="c-num" href="tel:199">199</a>
+        <div class="c-desc">Nigeria Police Force</div>
+      </div>
+      <div class="sos-contact-card">
+        <div class="c-icon">🧠</div>
+        <div class="c-name">Crisis Helpline</div>
+        <a class="c-num" href="tel:08002000000">0800-200-0000</a>
+        <div class="c-desc">Mental health support</div>
+      </div>
+      <div class="sos-contact-card">
+        <div class="c-icon">🎓</div>
+        <div class="c-name">Welfare Office</div>
+        <a class="c-num" href="tel:08001234569">0800-123-4569</a>
+        <div class="c-desc">Student welfare dept.</div>
+      </div>
+    </div>
+
+    <!-- Safety Tips -->
+    <div class="sos-tips" style="margin:24px 0;">
+      <h3><i class="fas fa-lightbulb" style="color:var(--amber);margin-right:8px;"></i>Emergency Safety Tips</h3>
+      <ul>
+        <li><i class="fas fa-check-circle"></i> Stay calm. Take deep breaths and assess your situation.</li>
+        <li><i class="fas fa-check-circle"></i> If safe to do so, move to a well-lit public area.</li>
+        <li><i class="fas fa-check-circle"></i> Alert a nearby person before pressing SOS if possible.</li>
+        <li><i class="fas fa-check-circle"></i> Never leave with a stranger. Stay in public spaces.</li>
+        <li><i class="fas fa-check-circle"></i> After pressing SOS, keep your phone accessible for response calls.</li>
+        <li><i class="fas fa-check-circle"></i> If injured, apply basic first aid and avoid moving if spinal injury is possible.</li>
+      </ul>
+    </div>
+
+    <!-- SOS History -->
+    <div class="sos-history" style="margin-bottom:40px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <h3>Your SOS History</h3>
+        <span id="sosCount" style="font-size:.82rem;color:var(--text-muted);"></span>
+      </div>
+      <div id="sosHistoryList">
+        <div class="flex-center" style="padding:24px;flex-direction:column;gap:8px;color:var(--text-muted);">
+          <i class="fas fa-history" style="font-size:2rem;opacity:.3;"></i>
+          <p style="font-size:.88rem;margin:0;">No SOS alerts sent yet. Stay safe!</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- ── SOS CONFIRMATION MODAL ─────────────────────────── -->
+<div id="sosConfirmModal" class="modal-backdrop">
+  <div class="modal" style="border-top:4px solid var(--red);">
+    <div style="text-align:center;margin-bottom:16px;">
+      <div style="width:64px;height:64px;border-radius:50%;background:var(--red-light);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:1.8rem;color:var(--red);">
+        <i class="fas fa-exclamation-circle"></i>
+      </div>
+      <h3 style="color:var(--red);">Send Emergency Alert?</h3>
+    </div>
+    <p>This will immediately notify campus security, the medical team, and your emergency contacts. <strong>Only use in a real emergency.</strong></p>
+    <div id="sosSummary" style="background:var(--red-light);border-radius:var(--radius);padding:12px;margin-bottom:20px;font-size:.88rem;color:var(--text);"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="Modal.close('sosConfirmModal')">Cancel</button>
+      <button class="btn btn-danger" id="confirmSosBtn">
+        <i class="fas fa-paper-plane"></i> Send SOS Now
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ── SOS SUCCESS MODAL ───────────────────────────────── -->
+<div id="sosSuccessModal" class="modal-backdrop">
+  <div class="modal" style="text-align:center;">
+    <div style="width:72px;height:72px;border-radius:50%;background:var(--green-light);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:2rem;color:var(--green);">
+      <i class="fas fa-check-circle"></i>
+    </div>
+    <h3 style="color:var(--green);margin-bottom:8px;">SOS Alert Sent!</h3>
+    <p>Your emergency alert has been dispatched. Help is on the way. Stay where you are and keep your phone accessible.</p>
+    <div style="background:var(--green-light);border-radius:var(--radius);padding:12px;margin:16px 0;font-size:.85rem;color:var(--green);">
+      <i class="fas fa-clock"></i> Estimated response time: <strong>8–15 minutes</strong>
+    </div>
+    <button class="btn btn-green btn-block" onclick="Modal.close('sosSuccessModal')">
+      <i class="fas fa-check"></i> Got It — I'll Stay Calm
+    </button>
+  </div>
+</div>
+
+<footer class="footer" style="padding:24px 0;">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:none;padding:0;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <img src="https://www.image2url.com/r2/default/images/1782668249030-e024aab3-a032-416f-8cac-4a9b6c787738.jpeg" alt="" style="height:28px;border-radius:5px;" />
+        <span>© 2026 CampusCare</span>
+      </div>
+      <span style="color:rgba(255,255,255,.5);">Emergency: <a href="tel:08001234567" style="color:rgba(255,255,255,.7);">0800-123-4567</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  requireAuth();
+
+  let selectedType     = 'General Emergency';
+  let selectedLocation = '';
+
+  // Type selector
+  document.querySelectorAll('.type-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      selectedType = btn.dataset.type;
+    });
+  });
+
+  // SOS Button
+  document.getElementById('sosBtn').addEventListener('click', () => {
+    selectedLocation = document.getElementById('sosLocation').value.trim() || 'Unknown Location';
+    document.getElementById('sosSummary').innerHTML = `
+      <strong>Type:</strong> ${selectedType}<br/>
+      <strong>Location:</strong> ${selectedLocation}<br/>
+      <strong>Time:</strong> ${new Date().toLocaleTimeString()}`;
+    Modal.open('sosConfirmModal');
+  });
+
+  // Confirm SOS
+  document.getElementById('confirmSosBtn').addEventListener('click', async () => {
+    Modal.close('sosConfirmModal');
+    const btn = document.getElementById('sosBtn');
+    btn.classList.add('sos-sent-anim');
+    btn.style.background = 'linear-gradient(135deg,#00C853,#009940)';
+
+    const record = {
+      type: selectedType,
+      location: selectedLocation,
+      status: 'Active',
+    };
+    Store.push('cc_sos_history', record);
+
+    await new Promise(r => setTimeout(r, 600));
+    Modal.open('sosSuccessModal');
+    renderHistory();
+
+    setTimeout(() => {
+      btn.style.background = '';
+      btn.classList.remove('sos-sent-anim');
+    }, 2000);
+  });
+
+  // Render history
+  function renderHistory() {
+    const history = Store.get('cc_sos_history', []);
+    const el      = document.getElementById('sosHistoryList');
+    const count   = document.getElementById('sosCount');
+    count.textContent = `${history.length} alert${history.length !== 1 ? 's' : ''}`;
+
+    if (!history.length) {
+      el.innerHTML = `<div class="flex-center" style="padding:24px;flex-direction:column;gap:8px;color:var(--text-muted);"><i class="fas fa-history" style="font-size:2rem;opacity:.3;"></i><p style="font-size:.88rem;margin:0;">No SOS alerts sent yet.</p></div>`;
+      return;
+    }
+
+    const pillMap = { Active:'pill-active', Resolved:'pill-resolved', Pending:'pill-pending' };
+    el.innerHTML = `<div style="overflow-x:auto;"><table class="data-table">
+      <thead><tr><th>Type</th><th>Location</th><th>Date & Time</th><th>Status</th></tr></thead>
+      <tbody>${history.map(s => `
+        <tr>
+          <td><strong>${s.type}</strong></td>
+          <td>${s.location || 'Campus'}</td>
+          <td>${fmtDate(s.createdAt)} ${fmtTime(s.createdAt)}</td>
+          <td><span class="status-pill ${pillMap[s.status] || 'pill-pending'}">${s.status}</span></td>
+        </tr>`).join('')}
+      </tbody>
+    </table></div>`;
+  }
+
+  renderHistory();
+});
+</script>
+</body>
+</html>

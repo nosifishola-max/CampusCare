@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<!--
+  CampusCare — index.html (Landing Page)
+  Purpose: Public-facing home page. Showcases platform features, hero section,
+  statistics, testimonials, FAQ, and a clear CTA to get students started.
+  No authentication required.
+-->
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusCare — Campus Welfare & Emergency Support</title>
+  <meta name="description" content="CampusCare helps university students quickly request welfare support, report issues, and access emergency assistance." />
+  <link rel="icon" type="image/png" href="https://www.image2url.com/r2/default/images/1782668249030-e024aab3-a032-416f-8cac-4a9b6c787738.jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- Page Loader -->
+<div id="pageLoader" class="page-loader">
+  <img src="https://www.image2url.com/r2/default/images/1782668249030-e024aab3-a032-416f-8cac-4a9b6c787738.jpeg" alt="CampusCare" style="height:52px;border-radius:10px;" />
+  <div class="spinner dark"></div>
+</div>
+
+<!-- ── NAVBAR ─────────────────────────────────────────── -->
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <img src="https://www.image2url.com/r2/default/images/1782668249030-e024aab3-a032-416f-8cac-4a9b6c787738.jpeg" alt="CampusCare Logo" />
+      <span class="brand-name">Campus<span>Care</span></span>
+    </a>
+
+    <ul class="navbar-nav" role="list">
+      <li><a class="nav-link active" href="index.html">Home</a></li>
+      <li><a class="nav-link" href="#features">Features</a></li>
+      <li><a class="nav-link" href="#testimonials">Testimonials</a></li>
+      <li><a class="nav-link" href="#faq">FAQ</a></li>
+    </ul>
+
+    <div class="navbar-actions">
+      <button class="theme-toggle" aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button>
+      <a class="btn btn-outline btn-sm" href="login.html">Login</a>
+      <a class="btn btn-primary btn-sm" href="signup.html">Get Started</a>
+    </div>
+
+    <button class="hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" role="navigation" aria-label="Mobile navigation">
+  <a class="nav-link" href="index.html"><i class="fas fa-home"></i> Home</a>
+  <a class="nav-link" href="#features"><i class="fas fa-th-large"></i> Features</a>
+  <a class="nav-link" href="#testimonials"><i class="fas fa-star"></i> Testimonials</a>
+  <a class="nav-link" href="#faq"><i class="fas fa-question-circle"></i> FAQ</a>
+  <hr style="border-color:var(--gray-200);margin:8px 0;" />
+  <button class="theme-toggle" style="width:auto;padding:10px 16px;border-radius:8px;justify-content:flex-start;gap:10px;font-size:.9rem;font-weight:600;">
+    <i class="fas fa-moon"></i> Toggle Dark Mode
+  </button>
+  <a class="btn btn-outline" href="login.html">Login</a>
+  <a class="btn btn-primary" href="signup.html">Get Started</a>
+</div>
+
+<!-- ── HERO ───────────────────────────────────────────── -->
+<section class="hero" aria-label="Hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-badge fade-in-up">
+          <span class="dot"></span>
+          Now serving 10,000+ students
+        </div>
+        <h1 class="fade-in-up delay-1">
+          CampusCare —<br />Your Campus <span class="highlight">Welfare</span> &<br />Emergency Support Platform
+        </h1>
+        <p class="hero-sub fade-in-up delay-2">
+          Helping students quickly request welfare support, report issues, and access emergency assistance — all in one place, 24/7.
+        </p>
+        <div class="hero-actions fade-in-up delay-3">
+          <a class="btn btn-primary btn-lg" href="signup.html">
+            <i class="fas fa-rocket"></i> Get Started
+          </a>
+          <a class="btn btn-outline btn-lg" href="login.html">
+            <i class="fas fa-sign-in-alt"></i> Login
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="float-badge badge-sos">
+          <i class="fas fa-exclamation-circle"></i> SOS Active
+        </div>
+
+        <div class="hero-card-float glass fade-in-up delay-2">
+          <img class="logo-big" src="https://www.image2url.com/r2/default/images/1782668249030-e024aab3-a032-416f-8cac-4a9b6c787738.jpeg" alt="CampusCare" />
+          <h3 style="color:var(--text);margin-bottom:4px;">Student Dashboard</h3>
+          <p style="font-size:.85rem;margin:0;">Everything you need, always available.</p>
+
+          <div class="hero-stats">
+            <div class="stat-mini">
+              <div class="num" data-counter="847" data-suffix="+">0</div>
+              <div class="lbl">SOS Handled</div>
+            </div>
+            <div class="stat-mini">
+              <div class="num" data-counter="2340" data-suffix="+">0</div>
+              <div class="lbl">Welfare Req.</div>
+            </div>
+            <div class="stat-mini">
+              <div class="num" data-counter="98" data-suffix="%">0</div>
+              <div class="lbl">Resolved</div>
+            </div>
+            <div class="stat-mini">
+              <div class="num" data-counter="24" data-suffix="/7">0</div>
+              <div class="lbl">Support</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="float-badge badge-safe">
+          <i class="fas fa-shield-alt"></i> You're Protected
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── STATS BANNER ───────────────────────────────────── -->
+<div class="stats-banner" aria-label="Platform statistics">
+  <div class="container">
+    <div class="grid-4">
+      <div class="stat-box animate-on-scroll">
+        <div class="big-num" data-counter="10000" data-suffix="+">0+</div>
+        <div class="stat-lbl">Students Served</div>
+      </div>
+      <div class="stat-box animate-on-scroll">
+        <div class="big-num" data-counter="847" data-suffix="+">0+</div>
+        <div class="stat-lbl">SOS Requests Resolved</div>
+      </div>
+      <div class="stat-box animate-on-scroll">
+        <div class="big-num" data-counter="2340" data-suffix="+">0+</div>
+        <div class="stat-lbl">Welfare Requests</div>
+      </div>
+      <div class="stat-box animate-on-scroll">
+        <div class="big-num" data-counter="15" data-suffix="+">0+</div>
+        <div class="stat-lbl">Partner Universities</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── FEATURES ───────────────────────────────────────── -->
+<section class="section" id="features" aria-label="Features">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Platform Features</span>
+      <h2>Everything a student needs, in one place</h2>
+      <p>From emergency SOS alerts to welfare requests and anonymous reporting — CampusCare has your back on campus.</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card animate-on-scroll">
+        <div class="feature-icon icon-red"><i class="fas fa-exclamation-circle"></i></div>
+        <h3>Emergency SOS</h3>
+        <p>One-tap emergency alert sends your location to campus security and designated emergency contacts instantly.</p>
+        <a href="sos.html" class="btn btn-sm btn-ghost" style="margin-top:16px;">Try SOS <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="feature-card animate-on-scroll">
+        <div class="feature-icon icon-green"><i class="fas fa-hands-helping"></i></div>
+        <h3>Welfare Requests</h3>
+        <p>Request medical, food, financial, accommodation, or counselling support quickly and discreetly.</p>
+        <a href="welfare.html" class="btn btn-sm btn-ghost" style="margin-top:16px;">Request Help <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="feature-card animate-on-scroll">
+        <div class="feature-icon icon-amber"><i class="fas fa-flag"></i></div>
+        <h3>Anonymous Reporting</h3>
+        <p>Report harassment, security threats, and campus issues with full anonymity when needed.</p>
+        <a href="report.html" class="btn btn-sm btn-ghost" style="margin-top:16px;">Report Issue <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="feature-card animate-on-scroll">
+        <div class="feature-icon icon-blue"><i class="fas fa-tachometer-alt"></i></div>
+        <h3>Student Dashboard</h3>
+        <p>Track all your requests, SOS history, and updates from a clean, intuitive personal dashboard.</p>
+        <a href="dashboard.html" class="btn btn-sm btn-ghost" style="margin-top:16px;">Open Dashboard <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="feature-card animate-on-scroll">
+        <div class="feature-icon icon-purple"><i class="fas fa-user-shield"></i></div>
+        <h3>Admin Monitoring</h3>
+        <p>University administrators get a real-time overview of all incidents, requests, and resolutions.</p>
+        <a href="admin.html" class="btn btn-sm btn-ghost" style="margin-top:16px;">Admin Panel <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="feature-card animate-on-scroll">
+        <div class="feature-icon icon-teal"><i class="fas fa-lock"></i></div>
+        <h3>Privacy First</h3>
+        <p>Your data is protected. Submit reports and requests anonymously with end-to-end privacy.</p>
+        <a href="signup.html" class="btn btn-sm btn-ghost" style="margin-top:16px;">Join Now <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ────────────────────────────────────── -->
+<section class="section section-sm" style="background:var(--gray-100);">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">How It Works</span>
+      <h2>Get help in three simple steps</h2>
+    </div>
+    <div class="grid-3" style="gap:32px;align-items:start;">
+      <div class="text-center animate-on-scroll">
+        <div style="width:72px;height:72px;border-radius:50%;background:var(--blue);color:#fff;font-size:1.6rem;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;">1</div>
+        <h3 style="color:var(--text);margin-bottom:8px;">Create Your Account</h3>
+        <p>Sign up with your student ID in under 2 minutes. Your identity is verified and protected.</p>
+      </div>
+      <div class="text-center animate-on-scroll">
+        <div style="width:72px;height:72px;border-radius:50%;background:var(--green);color:#fff;font-size:1.6rem;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;">2</div>
+        <h3 style="color:var(--text);margin-bottom:8px;">Submit a Request</h3>
+        <p>Use SOS for emergencies, or submit welfare and issue reports through simple, guided forms.</p>
+      </div>
+      <div class="text-center animate-on-scroll">
+        <div style="width:72px;height:72px;border-radius:50%;background:var(--blue-dark);color:#fff;font-size:1.6rem;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;">3</div>
+        <h3 style="color:var(--text);margin-bottom:8px;">Get Support Fast</h3>
+        <p>Campus teams receive and respond to your request. Track updates in real time on your dashboard.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ────────────────────────────────────── -->
+<section class="section" id="testimonials" aria-label="Testimonials">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Student Voices</span>
+      <h2>What students are saying</h2>
+      <p>Real experiences from students who used CampusCare to get help when they needed it most.</p>
+    </div>
+
+    <div class="testimonials-track">
+      <div class="testimonial-card animate-on-scroll">
+        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p>"I had a health emergency at 2am and hit the SOS button. Campus medics arrived within 8 minutes. CampusCare literally saved my life."</p>
+        <div class="t-author">
+          <div class="t-avatar">AI</div>
+          <div>
+            <div class="t-name">Adaeze Ihejirika</div>
+            <div class="t-role">300L, Biochemistry — University of Lagos</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card animate-on-scroll">
+        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p>"I anonymously reported a harassment case that had been going on for months. The admin acted within 48 hours. I finally felt heard and safe."</p>
+        <div class="t-author">
+          <div class="t-avatar">KO</div>
+          <div>
+            <div class="t-name">Kayode Okonkwo</div>
+            <div class="t-role">200L, Computer Science — OAU</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card animate-on-scroll">
+        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+        <p>"The welfare food support request saved me during my toughest semester. The process was simple and no one judged me. Incredibly grateful."</p>
+        <div class="t-author">
+          <div class="t-avatar">FA</div>
+          <div>
+            <div class="t-name">Fatima Abubakar</div>
+            <div class="t-role">400L, Law — ABU Zaria</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA BANNER ─────────────────────────────────────── -->
+<section style="background:linear-gradient(135deg,var(--green) 0%,#009940 100%);padding:64px 0;text-align:center;">
+  <div class="container">
+    <h2 style="color:#fff;margin-bottom:12px;">Ready to feel safe on campus?</h2>
+    <p style="color:rgba(255,255,255,.85);font-size:1.05rem;margin-bottom:32px;max-width:500px;margin-left:auto;margin-right:auto;">Join thousands of students who trust CampusCare for welfare support and emergency assistance.</p>
+    <a class="btn btn-lg" href="signup.html" style="background:#fff;color:var(--green);box-shadow:0 8px 24px rgba(0,0,0,.2);">
+      <i class="fas fa-user-plus"></i> Create Your Free Account
+    </a>
+  </div>
+</section>
+
+<!-- ── FAQ ────────────────────────────────────────────── -->
+<section class="section" id="faq" aria-label="FAQ">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">FAQ</span>
+      <h2>Frequently asked questions</h2>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q">Is CampusCare free for students? <i class="fas fa-chevron-down"></i></div>
+        <div class="faq-a">Yes, CampusCare is completely free for all registered students. Your university partners with us to provide this service at no cost to you.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Are my reports truly anonymous? <i class="fas fa-chevron-down"></i></div>
+        <div class="faq-a">Absolutely. When you check the "Submit Anonymously" option, your student ID and personal details are stripped from the report before it reaches admin. Campus management sees only the issue content.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How quickly does the SOS alert reach someone? <i class="fas fa-chevron-down"></i></div>
+        <div class="faq-a">Your SOS alert is immediately forwarded to campus security, the student welfare office, and emergency contacts you've registered. Response teams are typically on-ground within 10–15 minutes during working hours.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What welfare support types are available? <i class="fas fa-chevron-down"></i></div>
+        <div class="faq-a">You can request: Medical Support, Food Support, Financial Assistance, Accommodation Help, Counselling, and other general welfare needs. All requests are reviewed by your university's student welfare department.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Can I use CampusCare on my phone? <i class="fas fa-chevron-down"></i></div>
+        <div class="faq-a">CampusCare is fully mobile-responsive and works on any smartphone browser. A dedicated mobile app is currently in development and will be available on the Play Store and App Store soon.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">I submitted a request. How do I track it? <i class="fas fa-chevron-down"></i></div>
+        <div class="faq-a">Log in to your Student Dashboard and click "My Requests." You'll see the status (Pending, Under Review, or Resolved) of every request you've submitted.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────── -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="https://www.image2url.com/r2/default/images/1782668249030-e024aab3-a032-416f-8cac-4a9b6c787738.jpeg" alt="CampusCare" />
+        <p>CampusCare is a campus welfare and emergency support platform built to keep university students safe, supported, and heard.</p>
+        <div class="footer-socials" style="margin-top:20px;">
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        </div>
+      </div>
+
+      <div>
+        <h4>Platform</h4>
+        <ul class="footer-links">
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="sos.html">Emergency SOS</a></li>
+          <li><a href="welfare.html">Welfare Request</a></li>
+          <li><a href="report.html">Report Issue</a></li>
+          <li><a href="admin.html">Admin Panel</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Resources</h4>
+        <ul class="footer-links">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Student Guide</a></li>
+          <li><a href="#">Admin Guide</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Emergency Lines</h4>
+        <ul class="footer-links">
+          <li><a href="tel:199"><i class="fas fa-phone fa-xs"></i> Police — 199</a></li>
+          <li><a href="tel:123"><i class="fas fa-ambulance fa-xs"></i> Ambulance — 123</a></li>
+          <li><a href="tel:112"><i class="fas fa-fire fa-xs"></i> Fire Service — 112</a></li>
+          <li><a href="tel:08001234567"><i class="fas fa-headset fa-xs"></i> Campus Help — 0800-123-4567</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 CampusCare. Built with ❤️ for student welfare.</span>
+      <span>A Fintech Innovation Challenge Entry</span>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

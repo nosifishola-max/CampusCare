@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<!--
+  CampusCare — dashboard.html
+  Purpose: Student's personal dashboard. Shows welcome message, quick action
+  cards, request statistics, recent activity, and profile overview.
+  Demo mode creates a mock local session if no user session is found.
+-->
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — CampusCare</title>
+  <link rel="icon" type="image/png" href="https://www.image2url.com/r2/default/images/1782668249030-e024aab3-a032-416f-8cac-4a9b6c787738.jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="pageLoader" class="page-loader">
+  <img src="https://www.image2url.com/r2/default/images/1782668249030-e024aab3-a032-416f-8cac-4a9b6c787738.jpeg" alt="" style="height:48px;border-radius:10px;" />
+  <div class="spinner dark"></div>
+</div>
+
+<!-- ── NAVBAR ─────────────────────────────────────────── -->
+<nav class="navbar">
+  <div class="container">
+    <a class="navbar-brand" href="dashboard.html">
+      <img src="https://www.image2url.com/r2/default/images/1782668249030-e024aab3-a032-416f-8cac-4a9b6c787738.jpeg" alt="CampusCare Logo" />
+      <span class="brand-name">Campus<span>Care</span></span>
+    </a>
+    <ul class="navbar-nav">
+      <li><a class="nav-link" href="sos.html"><i class="fas fa-exclamation-circle" style="color:var(--red);"></i> SOS</a></li>
+      <li><a class="nav-link" href="welfare.html">Welfare</a></li>
+      <li><a class="nav-link" href="report.html">Report</a></li>
+    </ul>
+    <div class="navbar-actions">
+      <button class="theme-toggle"><i class="fas fa-moon"></i></button>
+      <div id="navUserChip"></div>
+      <button class="btn btn-ghost btn-sm" data-logout><i class="fas fa-sign-out-alt"></i></button>
+    </div>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-nav">
+  <a class="nav-link active" href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+  <a class="nav-link" href="sos.html"><i class="fas fa-exclamation-circle"></i> Emergency SOS</a>
+  <a class="nav-link" href="welfare.html"><i class="fas fa-hands-helping"></i> Welfare Request</a>
+  <a class="nav-link" href="report.html"><i class="fas fa-flag"></i> Report Issue</a>
+  <a class="nav-link" href="admin.html"><i class="fas fa-user-shield"></i> Admin Panel</a>
+  <button class="theme-toggle" style="width:auto;padding:10px 16px;border-radius:8px;justify-content:flex-start;gap:10px;font-size:.9rem;font-weight:600;">
+    <i class="fas fa-moon"></i> Toggle Dark Mode
+  </button>
+  <button class="btn btn-ghost" data-logout><i class="fas fa-sign-out-alt"></i> Logout</button>
+</div>
+
+<!-- ── DASHBOARD LAYOUT ────────────────────────────────── -->
+<div class="dashboard-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" role="navigation" aria-label="Sidebar">
+    <a class="sidebar-link active" href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a>
+    <a class="sidebar-link" href="sos.html"><i class="fas fa-exclamation-circle" style="color:var(--red);"></i> Emergency SOS</a>
+    <a class="sidebar-link" href="welfare.html"><i class="fas fa-hands-helping"></i> Welfare Request</a>
+    <a class="sidebar-link" href="report.html"><i class="fas fa-flag"></i> Report Issue</a>
+
+    <span class="sidebar-label">My Account</span>
+    <a class="sidebar-link" href="#profile" id="sideProfile"><i class="fas fa-user"></i> Profile</a>
+    <a class="sidebar-link" href="#myRequests" id="sideRequests">
+      <i class="fas fa-list-alt"></i> My Requests
+      <span class="badge-count" id="requestCount">0</span>
+    </a>
+    <a class="sidebar-link" href="#sosHistory" id="sideSOS"><i class="fas fa-history"></i> SOS History</a>
+
+    <span class="sidebar-label">Admin</span>
+    <a class="sidebar-link" href="admin.html"><i class="fas fa-shield-alt"></i> Admin Panel</a>
+
+    <div style="margin-top:auto;padding-top:20px;">
+      <button class="btn btn-ghost btn-sm btn-block" data-logout style="justify-content:flex-start;gap:10px;">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="dash-main" id="dashMain">
+
+    <!-- Welcome Bar -->
+    <div class="welcome-bar fade-in-up">
+      <div>
+        <h2 id="welcomeMsg">Welcome back! 👋</h2>
+        <p id="welcomeSub">Here's your campus welfare summary for today.</p>
+      </div>
+      <i class="fas fa-graduation-cap welcome-icon"></i>
+    </div>
+
+    <!-- Quick Actions -->
+    <section aria-label="Quick Actions">
+      <h3 style="color:var(--text);margin-bottom:16px;font-size:1rem;font-weight:700;letter-spacing:-.01em;">Quick Actions</h3>
+      <div class="quick-actions">
+        <a class="quick-card" href="sos.html">
+          <div class="quick-icon sos"><i class="fas fa-exclamation-circle"></i></div>
+          <span>Emergency SOS</span>
+        </a>
+        <a class="quick-card" href="welfare.html">
+          <div class="quick-icon welfare"><i class="fas fa-hands-helping"></i></div>
+          <span>Request Welfare</span>
+        </a>
+        <a class="quick-card" href="report.html">
+          <div class="quick-icon report"><i class="fas fa-flag"></i></div>
+          <span>Report Issue</span>
+        </a>
+        <a class="quick-card" href="#myRequests" id="qaRequests">
+          <div class="quick-icon requests"><i class="fas fa-list-alt"></i></div>
+          <span>My Requests</span>
+        </a>
+        <a class="quick-card" href="#profile" id="qaProfile">
+          <div class="quick-icon profile"><i class="fas fa-user"></i></div>
+          <span>My Profile</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section aria-label="Statistics">
+      <h3 style="color:var(--text);margin-bottom:16px;font-size:1rem;font-weight:700;">Your Activity</h3>
+      <div class="stat-cards">
+        <div class="stat-card">
+          <div class="s-icon icon-green"><i class="fas fa-check-circle"></i></div>
+          <div>
+            <div class="s-val" id="statResolved">0</div>
+            <div class="s-lbl">Requests Resolved</div>
+            <div class="s-delta up"><i class="fas fa-arrow-up"></i> All time</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="s-icon icon-amber"><i class="fas fa-hourglass-half"></i></div>
+          <div>
+            <div class="s-val" id="statPending">0</div>
+            <div class="s-lbl">Pending Requests</div>
+            <div class="s-delta" id="pendingDelta"></div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="s-icon icon-red"><i class="fas fa-exclamation-circle"></i></div>
+          <div>
+            <div class="s-val" id="statSOS">0</div>
+            <div class="s-lbl">SOS Alerts Sent</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="s-icon icon-blue"><i class="fas fa-flag"></i></div>
+          <div>
+            <div class="s-val" id="statReports">0</div>
+            <div class="s-lbl">Issues Reported</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recent Activity + Profile side-by-side -->
+    <div class="grid-2" style="align-items:start;">
+      <!-- Recent Activity -->
+      <div class="card" id="recentActivity">
+        <div class="card-body">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+            <h3 style="color:var(--text);font-size:1rem;">Recent Activity</h3>
+            <a href="#myRequests" class="btn btn-ghost btn-sm">View all</a>
+          </div>
+          <div class="activity-list" id="activityList">
+            <div class="flex-center" style="padding:32px;flex-direction:column;gap:8px;color:var(--text-muted);">
+              <i class="fas fa-inbox" style="font-size:2rem;opacity:.3;"></i>
+              <p style="font-size:.88rem;margin:0;">No recent activity yet.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Profile Card -->
+      <div class="card" id="profile">
+        <div class="card-body">
+          <h3 style="color:var(--text);font-size:1rem;margin-bottom:16px;">My Profile</h3>
+          <div class="profile-avatar" id="profileAvatar">U</div>
+          <h4 style="text-align:center;color:var(--text);margin-bottom:4px;" id="profileName">Student</h4>
+          <p style="text-align:center;font-size:.82rem;margin-bottom:20px;" id="profileId">ID: —</p>
+          <div class="profile-info-grid">
+            <div class="info-item">
+              <div class="info-lbl">Faculty</div>
+              <div class="info-val" id="pFaculty">—</div>
+            </div>
+            <div class="info-item">
+              <div class="info-lbl">Department</div>
+              <div class="info-val" id="pDept">—</div>
+            </div>
+            <div class="info-item">
+              <div class="info-lbl">Level</div>
+              <div class="info-val" id="pLevel">—</div>
+            </div>
+            <div class="info-item">
+              <div class="info-lbl">Phone</div>
+              <div class="info-val" id="pPhone">—</div>
+            </div>
+          </div>
+          <div style="margin-top:16px;">
+            <div class="info-item">
+              <div class="info-lbl">Email</div>
+              <div class="info-val" id="pEmail" style="word-break:break-all;">—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- My Requests Table -->
+    <div class="table-card" id="myRequests">
+      <div class="table-head">
+        <h3>My Requests</h3>
+        <div style="display:flex;gap:8px;">
+          <a class="btn btn-primary btn-sm" href="welfare.html"><i class="fas fa-plus"></i> New Request</a>
+        </div>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="data-table" id="requestsTable">
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th>Category</th>
+              <th>Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="requestsTbody">
+            <tr><td colspan="4" style="text-align:center;padding:32px;color:var(--text-muted);">No requests yet. <a href="welfare.html">Make your first request →</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- SOS History -->
+    <div class="table-card" id="sosHistory">
+      <div class="table-head">
+        <h3>SOS History</h3>
+        <a class="btn btn-danger btn-sm" href="sos.html"><i class="fas fa-exclamation-circle"></i> Open SOS</a>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="data-table" id="sosTable">
+          <thead>
+            <tr><th>ID</th><th>Type</th><th>Location</th><th>Date</th><th>Status</th></tr>
+          </thead>
+          <tbody id="sosTbody">
+            <tr><td colspan="5" style="text-align:center;padding:32px;color:var(--text-muted);">No SOS alerts sent yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ── FOOTER ─────────────────────────────────────────── -->
+<footer class="footer" style="padding:24px 0;">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:none;padding:0;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <img src="https://www.image2url.com/r2/default/images/1782668249030-e024aab3-a032-416f-8cac-4a9b6c787738.jpeg" alt="" style="height:28px;border-radius:5px;" />
+        <span>© 2026 CampusCare</span>
+      </div>
+      <span>Student Welfare & Emergency Platform</span>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const user = requireAuth();
+  if (!user) return;
+
+  // Welcome message
+  const hour = new Date().getHours();
+  const greet = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+  const firstName = (user.name || 'Student').split(' ')[0];
+  document.getElementById('welcomeMsg').textContent = `${greet}, ${firstName}! 👋`;
+  document.getElementById('welcomeSub').textContent = `Here's your campus welfare summary — stay safe out there.`;
+
+  // Profile
+  const initials = (user.name || 'U').split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+  document.getElementById('profileAvatar').textContent = initials;
+  document.getElementById('profileName').textContent  = user.name || 'Student';
+  document.getElementById('profileId').textContent    = `ID: ${user.studentId || user.uid || '—'}`;
+  document.getElementById('pFaculty').textContent = user.faculty || '—';
+  document.getElementById('pDept').textContent    = user.department || '—';
+  document.getElementById('pLevel').textContent   = user.level || '—';
+  document.getElementById('pPhone').textContent   = user.phone || '—';
+  document.getElementById('pEmail').textContent   = user.email || '—';
+
+  // Load data
+  const welfare = Store.get('cc_welfare_requests', []);
+  const reports = Store.get('cc_reports', []);
+  const sos     = Store.get('cc_sos_history', []);
+
+  const resolved = [...welfare, ...reports].filter(r => r.status === 'Resolved').length;
+  const pending  = [...welfare, ...reports].filter(r => r.status === 'Pending').length;
+
+  document.getElementById('statResolved').textContent = resolved;
+  document.getElementById('statPending').textContent  = pending;
+  document.getElementById('statSOS').textContent      = sos.length;
+  document.getElementById('statReports').textContent  = reports.length;
+  document.getElementById('requestCount').textContent = welfare.length + reports.length;
+
+  // Recent activity
+  const allActivity = [
+    ...sos.map(s     => ({ title: `SOS: ${s.type}`, type: 'sos',     time: s.createdAt, badge: 'badge-sos'    })),
+    ...welfare.map(w => ({ title: `Welfare: ${w.type}`, type: 'welfare', time: w.createdAt, badge: 'badge-welfare' })),
+    ...reports.map(r => ({ title: `Report: ${r.category}`, type: 'report', time: r.createdAt, badge: 'badge-report' })),
+  ].sort((a,b) => new Date(b.time) - new Date(a.time)).slice(0, 6);
+
+  const activityList = document.getElementById('activityList');
+  if (allActivity.length) {
+    const dotColors = { sos: 'var(--red)', welfare: 'var(--green)', report: 'var(--amber)' };
+    activityList.innerHTML = allActivity.map(a => `
+      <div class="activity-item">
+        <div class="activity-dot" style="background:${dotColors[a.type]};"></div>
+        <div style="flex:1;">
+          <div class="a-title">${a.title}</div>
+          <div class="a-time">${timeAgo(a.time)}</div>
+          <span class="a-badge ${a.badge}">${a.type.toUpperCase()}</span>
+        </div>
+      </div>`).join('');
+  }
+
+  // Requests table
+  const tbody = document.getElementById('requestsTbody');
+  if (welfare.length || reports.length) {
+    const allReqs = [
+      ...welfare.map(r => ({ ...r, typeLabel: 'Welfare' })),
+      ...reports.map(r => ({ ...r, typeLabel: 'Report', type: r.category }))
+    ].sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+    const pillMap = { Pending:'pill-pending', Active:'pill-active', Review:'pill-review', Resolved:'pill-resolved' };
+    tbody.innerHTML = allReqs.map(r => `
+      <tr>
+        <td><span class="a-badge ${r.typeLabel === 'Welfare' ? 'badge-welfare' : 'badge-report'}">${r.typeLabel}</span></td>
+        <td>${r.type || r.category || '—'}</td>
+        <td>${fmtDate(r.createdAt)}</td>
+        <td><span class="status-pill ${pillMap[r.status] || 'pill-pending'}">${r.status}</span></td>
+      </tr>`).join('');
+  }
+
+  // SOS table
+  const sosTbody = document.getElementById('sosTbody');
+  if (sos.length) {
+    sosTbody.innerHTML = sos.map(s => `
+      <tr>
+        <td>#${s.id}</td>
+        <td>${s.type}</td>
+        <td>${s.location || 'Campus'}</td>
+        <td>${fmtDate(s.createdAt)}</td>
+        <td><span class="status-pill pill-resolved">${s.status}</span></td>
+      </tr>`).join('');
+  }
+
+  // Smooth scroll to sections
+  document.getElementById('qaProfile').addEventListener('click', e => { e.preventDefault(); document.getElementById('profile').scrollIntoView({ behavior:'smooth' }); });
+  document.getElementById('qaRequests').addEventListener('click', e => { e.preventDefault(); document.getElementById('myRequests').scrollIntoView({ behavior:'smooth' }); });
+  document.getElementById('sideProfile').addEventListener('click', e => { e.preventDefault(); document.getElementById('profile').scrollIntoView({ behavior:'smooth' }); });
+  document.getElementById('sideRequests').addEventListener('click', e => { e.preventDefault(); document.getElementById('myRequests').scrollIntoView({ behavior:'smooth' }); });
+  document.getElementById('sideSOS').addEventListener('click', e => { e.preventDefault(); document.getElementById('sosHistory').scrollIntoView({ behavior:'smooth' }); });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<!--
+  CampusCare â€” login.html
+  Purpose: Demo-mode student authentication.
+  Login, Google, and Try Demo create a mock localStorage session.
+  On success, redirects to dashboard.
+-->
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login â€” CampusCare</title>
+  <link rel="icon" type="image/png" href="https://www.image2url.com/r2/default/images/1782668249030-e024aab3-a032-416f-8cac-4a9b6c787738.jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="pageLoader" class="page-loader">
+  <img src="https://www.image2url.com/r2/default/images/1782668249030-e024aab3-a032-416f-8cac-4a9b6c787738.jpeg" alt="" style="height:48px;border-radius:10px;" />
+  <div class="spinner dark"></div>
+</div>
+
+<nav class="navbar">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <img src="https://www.image2url.com/r2/default/images/1782668249030-e024aab3-a032-416f-8cac-4a9b6c787738.jpeg" alt="CampusCare Logo" />
+      <span class="brand-name">Campus<span>Care</span></span>
+    </a>
+    <div class="navbar-actions">
+      <button class="theme-toggle" aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button>
+      <a class="btn btn-ghost btn-sm" href="index.html"><i class="fas fa-arrow-left"></i> Back</a>
+    </div>
+  </div>
+</nav>
+
+<main class="auth-page" aria-label="Login">
+  <div class="auth-box fade-in-up">
+    <div class="auth-logo">
+      <img src="https://www.image2url.com/r2/default/images/1782668249030-e024aab3-a032-416f-8cac-4a9b6c787738.jpeg" alt="CampusCare" />
+      <span class="brand-name">Campus<span>Care</span></span>
+    </div>
+
+    <h2>Welcome back</h2>
+    <p class="auth-sub">Sign in to your student account</p>
+
+    <!-- Google Sign-In -->
+    <button class="google-btn" id="googleBtn" type="button">
+      <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" />
+      Continue with Google
+    </button>
+
+    <div class="auth-divider">or sign in with email</div>
+
+    <!-- Email / Password Form -->
+    <form id="loginForm" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="email">Email Address</label>
+        <div class="input-icon-wrap">
+          <i class="fas fa-envelope input-icon"></i>
+          <input
+            type="email"
+            id="email"
+            class="form-control"
+            placeholder="you@student.edu.ng"
+            autocomplete="email"
+            data-required />
+        </div>
+        <span class="form-error">Enter your email address.</span>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <div class="input-icon-wrap">
+          <i class="fas fa-lock input-icon"></i>
+          <input
+            type="password"
+            id="password"
+            class="form-control"
+            placeholder="Your password"
+            autocomplete="current-password"
+            data-required />
+          <i class="fas fa-eye toggle-pass"></i>
+        </div>
+        <span class="form-error">Enter your password.</span>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;">
+        <label class="form-check">
+          <input type="checkbox" id="rememberMe" />
+          <span>Remember me</span>
+        </label>
+        <a href="#" id="forgotLink" style="font-size:.85rem;color:var(--blue);">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block" id="loginBtn">
+        <span id="loginBtnText"><i class="fas fa-sign-in-alt"></i> Sign In</span>
+        <span id="loginSpinner" class="spinner d-none"></span>
+      </button>
+
+      <button type="button" class="btn btn-outline btn-block" id="demoBtn" style="margin-top:10px;">
+        <i class="fas fa-bolt"></i> Try Demo
+      </button>
+    </form>
+
+    <div class="auth-footer" style="margin-top:20px;">
+      Don't have an account? <a href="signup.html" style="font-weight:700;">Create one</a>
+    </div>
+  </div>
+</main>
+
+<!-- Forgot Password Modal -->
+<div id="forgotModal" class="modal-backdrop">
+  <div class="modal">
+    <h3><i class="fas fa-key" style="color:var(--blue);margin-right:8px;"></i>Reset Password</h3>
+    <p>Demo mode is enabled. No password reset email is required.</p>
+    <div class="form-group">
+      <div class="input-icon-wrap">
+        <i class="fas fa-envelope input-icon"></i>
+        <input type="email" id="resetEmail" class="form-control" placeholder="you@student.edu.ng" />
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost btn-sm" onclick="Modal.close('forgotModal')">Cancel</button>
+      <button class="btn btn-primary btn-sm" id="resetBtn">
+        <span id="resetBtnText">Send Reset Link</span>
+        <span id="resetSpinner" class="spinner d-none"></span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<footer class="footer" style="padding:24px 0;">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:none;padding:0;">
+      <span>آ© 2026 CampusCare. All rights reserved.</span>
+      <div class="footer-socials">
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script src="firebase.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+  const saved = Store.get('cc_user');
+  if (saved) {
+    location.href = saved.role === 'admin' ? 'admin.html' : 'dashboard.html';
+    return;
+  }
+
+  const loginBtn = document.getElementById('loginBtn');
+  const btnText  = document.getElementById('loginBtnText');
+  const spinner  = document.getElementById('loginSpinner');
+
+  function setLoading(on) {
+    loginBtn.disabled = on;
+    btnText.classList.toggle('d-none', on);
+    spinner.classList.toggle('d-none', !on);
+  }
+
+  function finishDemoLogin(profile, message = 'Demo session ready. Welcome back.') {
+    Toast.show(message, 'success');
+    setTimeout(() => {
+      location.href = profile.role === 'admin' ? 'admin.html' : 'dashboard.html';
+    }, 500);
+  }
+
+  // â”€â”€ Email / Password login â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  document.getElementById('loginForm').addEventListener('submit', async e => {
+    e.preventDefault();
+
+    const email = document.getElementById('email').value.trim();
+    const pwd   = document.getElementById('password').value;
+    let valid   = true;
+
+    if (!email) { Validator.setError(document.getElementById('email'), 'Enter your email.'); valid = false; }
+    if (!pwd)   { Validator.setError(document.getElementById('password'), 'Enter your password.'); valid = false; }
+    if (!valid) return;
+
+    setLoading(true);
+    const role = email.toLowerCase().includes('admin') ? 'admin' : 'student';
+    const profile = createDemoSession({
+      email,
+      role,
+      name: role === 'admin' ? 'Demo Admin' : 'Demo Student',
+      studentId: role === 'admin' ? 'ADMIN-DEMO' : 'DEMO/2026/001',
+    });
+    finishDemoLogin(profile);
+  });
+
+  // â”€â”€ Google Sign-In â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  document.getElementById('googleBtn').addEventListener('click', () => {
+    const btn = document.getElementById('googleBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<div class="spinner dark"></div> Starting demo...';
+    const profile = createDemoSession({
+      email: 'google.student@campuscare.demo',
+      name: 'Google Demo Student',
+    });
+    finishDemoLogin(profile, `Welcome, ${profile.name}!`);
+  });
+
+  document.getElementById('demoBtn').addEventListener('click', () => {
+    const profile = createDemoSession();
+    finishDemoLogin(profile, 'Demo session ready.');
+  });
+
+  // â”€â”€ Forgot Password â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  document.getElementById('forgotLink').addEventListener('click', e => {
+    e.preventDefault();
+    Modal.open('forgotModal');
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', async () => {
+    const email   = document.getElementById('resetEmail').value.trim();
+    const btnEl   = document.getElementById('resetBtn');
+    const textEl  = document.getElementById('resetBtnText');
+    const spinEl  = document.getElementById('resetSpinner');
+
+    if (!email) { Toast.show('Enter your email address.', 'error'); return; }
+
+    btnEl.disabled = true;
+    textEl.classList.add('d-none');
+    spinEl.classList.remove('d-none');
+
+    await sendPasswordReset(email);
+    Modal.close('forgotModal');
+    Toast.show('Demo mode: password reset skipped.', 'info');
+    btnEl.disabled = false;
+    textEl.classList.remove('d-none');
+    spinEl.classList.add('d-none');
+  });
+});
+</script>
+</body>
+</html>

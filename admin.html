@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<!--
+  CampusCare — admin.html
+  Purpose: Administrator monitoring dashboard. Displays aggregate statistics,
+  full tables of SOS alerts, welfare requests, and issue reports.
+  Includes search, filter buttons, and status update controls.
+  All data comes from localStorage — no backend required.
+-->
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — CampusCare</title>
+  <link rel="icon" type="image/png" href="https://www.image2url.com/r2/default/images/1782668249030-e024aab3-a032-416f-8cac-4a9b6c787738.jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="pageLoader" class="page-loader">
+  <img src="https://www.image2url.com/r2/default/images/1782668249030-e024aab3-a032-416f-8cac-4a9b6c787738.jpeg" alt="" style="height:48px;border-radius:10px;" />
+  <div class="spinner dark"></div>
+</div>
+
+<nav class="navbar">
+  <div class="container">
+    <a class="navbar-brand" href="dashboard.html">
+      <img src="https://www.image2url.com/r2/default/images/1782668249030-e024aab3-a032-416f-8cac-4a9b6c787738.jpeg" alt="CampusCare Logo" />
+      <span class="brand-name">Campus<span>Care</span></span>
+    </a>
+    <ul class="navbar-nav">
+      <li><a class="nav-link" href="dashboard.html">Student View</a></li>
+      <li><a class="nav-link" href="sos.html" style="color:var(--red);font-weight:700;"><i class="fas fa-exclamation-circle"></i> SOS</a></li>
+    </ul>
+    <div class="navbar-actions">
+      <button class="theme-toggle"><i class="fas fa-moon"></i></button>
+      <div id="navUserChip"></div>
+      <button class="btn btn-ghost btn-sm" data-logout><i class="fas fa-sign-out-alt"></i></button>
+    </div>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-nav">
+  <a class="nav-link" href="dashboard.html"><i class="fas fa-home"></i> Student Dashboard</a>
+  <a class="nav-link" href="sos.html"><i class="fas fa-exclamation-circle"></i> Emergency SOS</a>
+  <a class="nav-link" href="welfare.html"><i class="fas fa-hands-helping"></i> Welfare</a>
+  <a class="nav-link" href="report.html"><i class="fas fa-flag"></i> Reports</a>
+  <button class="theme-toggle" style="width:auto;padding:10px 16px;border-radius:8px;justify-content:flex-start;gap:10px;font-size:.9rem;font-weight:600;"><i class="fas fa-moon"></i> Dark Mode</button>
+  <button class="btn btn-ghost" data-logout><i class="fas fa-sign-out-alt"></i> Logout</button>
+</div>
+
+<div class="admin-layout">
+
+  <!-- Admin Sidebar -->
+  <aside class="admin-sidebar">
+    <div style="padding:8px 12px 16px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:8px;">
+      <div style="font-size:.75rem;color:rgba(255,255,255,.4);font-weight:700;letter-spacing:.08em;text-transform:uppercase;">Administrator</div>
+      <div style="color:#fff;font-weight:700;font-size:.95rem;margin-top:4px;" id="adminName">Admin User</div>
+    </div>
+
+    <button class="s-link active" data-tab="overview"><i class="fas fa-chart-pie"></i> Overview</button>
+    <button class="s-link" data-tab="sos-tab"><i class="fas fa-exclamation-circle" style="color:#FF3B30;"></i> SOS Alerts</button>
+    <button class="s-link" data-tab="welfare-tab"><i class="fas fa-hands-helping" style="color:#00C853;"></i> Welfare Requests</button>
+    <button class="s-link" data-tab="reports-tab"><i class="fas fa-flag" style="color:#FF9F0A;"></i> Issue Reports</button>
+
+    <div class="s-label">Actions</div>
+    <a class="s-link" href="sos.html"><i class="fas fa-bell"></i> Alert Center</a>
+    <a class="s-link" href="dashboard.html"><i class="fas fa-user"></i> Student View</a>
+    <button class="s-link" data-logout><i class="fas fa-sign-out-alt"></i> Logout</button>
+  </aside>
+
+  <!-- Admin Main -->
+  <main class="admin-main">
+
+    <!-- OVERVIEW TAB -->
+    <div class="tab-content active" id="overview">
+
+      <!-- Admin Header -->
+      <div class="admin-header fade-in-up">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+          <div>
+            <div style="font-size:.75rem;color:rgba(255,255,255,.5);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;">Admin Dashboard</div>
+            <h2>Campus Welfare Monitor</h2>
+            <p id="adminSubtitle">Real-time overview of all campus welfare activities.</p>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+            <div style="background:rgba(255,255,255,.1);border-radius:var(--radius-full);padding:8px 16px;font-size:.82rem;color:rgba(255,255,255,.8);">
+              <i class="fas fa-circle" style="color:var(--green);font-size:.6rem;margin-right:6px;"></i>
+              System Active
+            </div>
+            <button class="btn btn-sm" style="background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.2);" onclick="refreshData()">
+              <i class="fas fa-sync-alt"></i> Refresh
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="stat-cards fade-in-up" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));">
+        <div class="stat-card">
+          <div class="s-icon icon-blue"><i class="fas fa-users"></i></div>
+          <div>
+            <div class="s-val" id="statStudents">—</div>
+            <div class="s-lbl">Registered Students</div>
+            <div class="s-delta up"><i class="fas fa-arrow-up"></i> Demo data</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="s-icon icon-red"><i class="fas fa-exclamation-circle"></i></div>
+          <div>
+            <div class="s-val" id="statSOS">—</div>
+            <div class="s-lbl">SOS Alerts</div>
+            <div class="s-delta" id="sosDelta"></div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="s-icon icon-green"><i class="fas fa-hands-helping"></i></div>
+          <div>
+            <div class="s-val" id="statWelfare">—</div>
+            <div class="s-lbl">Welfare Requests</div>
+            <div class="s-delta up"><i class="fas fa-arrow-up"></i> Total</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="s-icon icon-amber"><i class="fas fa-flag"></i></div>
+          <div>
+            <div class="s-val" id="statReports">—</div>
+            <div class="s-lbl">Issue Reports</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="s-icon icon-green" style="background:var(--green-light);"><i class="fas fa-check-circle"></i></div>
+          <div>
+            <div class="s-val" id="statResolved">—</div>
+            <div class="s-lbl">Resolved</div>
+            <div class="s-delta up"><i class="fas fa-arrow-up"></i> All time</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="s-icon" style="background:#FFF3E0;"><i class="fas fa-hourglass-half" style="color:var(--amber);"></i></div>
+          <div>
+            <div class="s-val" id="statPending">—</div>
+            <div class="s-lbl">Pending</div>
+            <div class="s-delta down"><i class="fas fa-arrow-down"></i> Action needed</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Activity Overview -->
+      <div class="grid-2" style="align-items:start;">
+        <!-- Recent SOS -->
+        <div class="table-card">
+          <div class="table-head">
+            <h3>Recent SOS Alerts</h3>
+            <button class="btn btn-ghost btn-sm" data-tab-switch="sos-tab">View all</button>
+          </div>
+          <table class="data-table" id="recentSOSTable">
+            <thead><tr><th>Type</th><th>Location</th><th>Time</th><th>Status</th></tr></thead>
+            <tbody id="recentSOSTbody"></tbody>
+          </table>
+        </div>
+
+        <!-- Recent Reports -->
+        <div class="table-card">
+          <div class="table-head">
+            <h3>Recent Reports</h3>
+            <button class="btn btn-ghost btn-sm" data-tab-switch="reports-tab">View all</button>
+          </div>
+          <table class="data-table" id="recentReportsTable">
+            <thead><tr><th>Category</th><th>Severity</th><th>Time</th><th>Status</th></tr></thead>
+            <tbody id="recentReportsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Welfare Overview -->
+      <div class="table-card">
+        <div class="table-head">
+          <h3>Recent Welfare Requests</h3>
+          <button class="btn btn-ghost btn-sm" data-tab-switch="welfare-tab">View all</button>
+        </div>
+        <table class="data-table">
+          <thead><tr><th>Type</th><th>Urgency</th><th>Reason</th><th>Date</th><th>Anon</th><th>Status</th></tr></thead>
+          <tbody id="recentWelfareTbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- SOS TAB -->
+    <div class="tab-content" id="sos-tab">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
+        <h2 style="color:var(--text);font-size:1.3rem;">SOS Alerts</h2>
+        <div class="search-bar">
+          <i class="fas fa-search"></i>
+          <input type="text" id="sosSearch" placeholder="Search SOS alerts…" />
+        </div>
+      </div>
+      <div class="admin-filters" style="margin-bottom:16px;">
+        <button class="filter-btn active" data-filter-sos="all">All</button>
+        <button class="filter-btn" data-filter-sos="Active">Active</button>
+        <button class="filter-btn" data-filter-sos="Resolved">Resolved</button>
+        <button class="filter-btn" data-filter-sos="Pending">Pending</button>
+      </div>
+      <div class="table-card">
+        <div style="overflow-x:auto;">
+          <table class="data-table">
+            <thead><tr><th>ID</th><th>Type</th><th>Location</th><th>Date & Time</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="sosTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- WELFARE TAB -->
+    <div class="tab-content" id="welfare-tab">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
+        <h2 style="color:var(--text);font-size:1.3rem;">Welfare Requests</h2>
+        <div class="search-bar">
+          <i class="fas fa-search"></i>
+          <input type="text" id="welfareSearch" placeholder="Search welfare requests…" />
+        </div>
+      </div>
+      <div class="admin-filters" style="margin-bottom:16px;">
+        <button class="filter-btn active" data-filter-welfare="all">All</button>
+        <button class="filter-btn" data-filter-welfare="Pending">Pending</button>
+        <button class="filter-btn" data-filter-welfare="Review">Under Review</button>
+        <button class="filter-btn" data-filter-welfare="Resolved">Resolved</button>
+        <button class="filter-btn" data-filter-welfare="Medical Support">Medical</button>
+        <button class="filter-btn" data-filter-welfare="Food Support">Food</button>
+        <button class="filter-btn" data-filter-welfare="Financial Assistance">Financial</button>
+      </div>
+      <div class="table-card">
+        <div style="overflow-x:auto;">
+          <table class="data-table">
+            <thead><tr><th>ID</th><th>Type</th><th>Urgency</th><th>Reason</th><th>Date</th><th>Anon</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="welfareTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- REPORTS TAB -->
+    <div class="tab-content" id="reports-tab">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
+        <h2 style="color:var(--text);font-size:1.3rem;">Issue Reports</h2>
+        <div class="search-bar">
+          <i class="fas fa-search"></i>
+          <input type="text" id="reportsSearch" placeholder="Search reports…" />
+        </div>
+      </div>
+      <div class="admin-filters" style="margin-bottom:16px;">
+        <button class="filter-btn active" data-filter-report="all">All</button>
+        <button class="filter-btn" data-filter-report="Pending">Pending</button>
+        <button class="filter-btn" data-filter-report="Active">Active</button>
+        <button class="filter-btn" data-filter-report="Resolved">Resolved</button>
+        <button class="filter-btn" data-filter-report="Harassment">Harassment</button>
+        <button class="filter-btn" data-filter-report="Security">Security</button>
+        <button class="filter-btn" data-filter-report="Health">Health</button>
+      </div>
+      <div class="table-card">
+        <div style="overflow-x:auto;">
+          <table class="data-table">
+            <thead><tr><th>ID</th><th>Category</th><th>Severity</th><th>Description</th><th>Location</th><th>Date</th><th>Anon</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="reportsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<footer class="footer" style="padding:24px 0;">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:none;padding:0;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <img src="https://www.image2url.com/r2/default/images/1782668249030-e024aab3-a032-416f-8cac-4a9b6c787738.jpeg" alt="" style="height:28px;border-radius:5px;" />
+        <span>© 2026 CampusCare — Admin Panel</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script>
+/* ── Pill helpers ─────────────────────────────────────── */
+const PILL = { Pending:'pill-pending', Active:'pill-active', Review:'pill-review', Resolved:'pill-resolved' };
+const SEV_COLOR = { Low:'var(--green)', Medium:'var(--amber)', High:'var(--red)', Critical:'var(--red)' };
+const URG_COLOR = { Low:'var(--green)', Medium:'var(--amber)', High:'var(--red)', Critical:'var(--red)' };
+
+function statusBtn(key, id, storageKey) {
+  return `<select class="form-control" style="font-size:.78rem;padding:5px 8px;min-width:110px;" onchange="updateStatus('${storageKey}',${id},this.value)">
+    <option ${key==='Pending' ?'selected':''}>Pending</option>
+    <option ${key==='Review'  ?'selected':''}>Review</option>
+    <option ${key==='Active'  ?'selected':''}>Active</option>
+    <option ${key==='Resolved'?'selected':''}>Resolved</option>
+  </select>`;
+}
+
+function updateStatus(store, id, newStatus) {
+  const list = Store.get(store, []);
+  const item = list.find(r => r.id === id);
+  if (item) {
+    item.status = newStatus;
+    Store.set(store, list);
+    Toast.show(`Status updated to "${newStatus}".`, 'success');
+    refreshData();
+  }
+}
+
+/* ── Tab navigation ──────────────────────────────────── */
+function switchTab(tabId) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.s-link[data-tab]').forEach(l => l.classList.remove('active'));
+  document.getElementById(tabId)?.classList.add('active');
+  document.querySelector(`.s-link[data-tab="${tabId}"]`)?.classList.add('active');
+}
+
+/* ── Render all data ─────────────────────────────────── */
+function refreshData() {
+  const sos     = Store.get('cc_sos_history', []);
+  const welfare = Store.get('cc_welfare_requests', []);
+  const reports = Store.get('cc_reports', []);
+
+  const resolved = [...welfare,...reports,...sos].filter(r=>r.status==='Resolved').length;
+  const pending  = [...welfare,...reports,...sos].filter(r=>r.status==='Pending').length;
+
+  document.getElementById('statStudents').textContent = (Store.get('cc_total_students') || 247).toLocaleString();
+  document.getElementById('statSOS').textContent      = sos.length;
+  document.getElementById('statWelfare').textContent  = welfare.length;
+  document.getElementById('statReports').textContent  = reports.length;
+  document.getElementById('statResolved').textContent = resolved;
+  document.getElementById('statPending').textContent  = pending;
+
+  // Recent SOS (overview)
+  const recentSOS = sos.slice(0,4);
+  document.getElementById('recentSOSTbody').innerHTML = recentSOS.length
+    ? recentSOS.map(s=>`<tr>
+        <td><strong>${s.type}</strong></td>
+        <td>${s.location||'Campus'}</td>
+        <td style="white-space:nowrap;font-size:.78rem;">${timeAgo(s.createdAt)}</td>
+        <td><span class="status-pill ${PILL[s.status]||'pill-pending'}">${s.status}</span></td>
+      </tr>`).join('')
+    : `<tr><td colspan="4" style="text-align:center;padding:20px;color:var(--text-muted);">No SOS alerts yet.</td></tr>`;
+
+  // Recent reports (overview)
+  const recentRep = reports.slice(0,4);
+  document.getElementById('recentReportsTbody').innerHTML = recentRep.length
+    ? recentRep.map(r=>`<tr>
+        <td><strong>${r.category}</strong></td>
+        <td><span style="color:${SEV_COLOR[r.severity]||'inherit'};font-weight:700;font-size:.82rem;">${r.severity||'—'}</span></td>
+        <td style="white-space:nowrap;font-size:.78rem;">${timeAgo(r.createdAt)}</td>
+        <td><span class="status-pill ${PILL[r.status]||'pill-pending'}">${r.status}</span></td>
+      </tr>`).join('')
+    : `<tr><td colspan="4" style="text-align:center;padding:20px;color:var(--text-muted);">No reports yet.</td></tr>`;
+
+  // Recent welfare (overview)
+  const recentWel = welfare.slice(0,4);
+  document.getElementById('recentWelfareTbody').innerHTML = recentWel.length
+    ? recentWel.map(w=>`<tr>
+        <td><strong>${w.type}</strong></td>
+        <td><span style="color:${URG_COLOR[w.urgency]||'inherit'};font-weight:700;font-size:.82rem;">${w.urgency||'—'}</span></td>
+        <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.82rem;">${w.reason}</td>
+        <td style="white-space:nowrap;font-size:.82rem;">${fmtDate(w.createdAt)}</td>
+        <td>${w.anonymous?'<i class="fas fa-check-circle" style="color:var(--green);"></i>':'<i class="fas fa-times-circle" style="color:var(--gray-400);"></i>'}</td>
+        <td><span class="status-pill ${PILL[w.status]||'pill-pending'}">${w.status}</span></td>
+      </tr>`).join('')
+    : `<tr><td colspan="6" style="text-align:center;padding:20px;color:var(--text-muted);">No welfare requests yet.</td></tr>`;
+
+  renderSOSTable(sos);
+  renderWelfareTable(welfare);
+  renderReportsTable(reports);
+}
+
+function renderSOSTable(data, filter='all', query='') {
+  let list = [...data].sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
+  if (filter !== 'all') list = list.filter(r=>r.status===filter);
+  if (query) list = list.filter(r=>(r.type+r.location+r.status).toLowerCase().includes(query.toLowerCase()));
+  document.getElementById('sosTbody').innerHTML = list.length
+    ? list.map(s=>`<tr>
+        <td style="font-size:.78rem;color:var(--text-muted);">#${s.id}</td>
+        <td><strong>${s.type}</strong></td>
+        <td>${s.location||'Campus'}</td>
+        <td style="white-space:nowrap;font-size:.8rem;">${fmtDate(s.createdAt)} ${fmtTime(s.createdAt)}</td>
+        <td><span class="status-pill ${PILL[s.status]||'pill-pending'}">${s.status}</span></td>
+        <td>${statusBtn(s.status,s.id,'cc_sos_history')}</td>
+      </tr>`).join('')
+    : `<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--text-muted);">No SOS alerts found.</td></tr>`;
+}
+
+function renderWelfareTable(data, filter='all', query='') {
+  let list = [...data].sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
+  if (filter !== 'all') list = list.filter(r=>r.status===filter||r.type===filter);
+  if (query) list = list.filter(r=>(r.type+r.reason+r.status).toLowerCase().includes(query.toLowerCase()));
+  document.getElementById('welfareTbody').innerHTML = list.length
+    ? list.map(w=>`<tr>
+        <td style="font-size:.78rem;color:var(--text-muted);">#${w.id}</td>
+        <td><strong>${w.type}</strong></td>
+        <td><span style="color:${URG_COLOR[w.urgency]||'inherit'};font-weight:700;font-size:.8rem;">${w.urgency||'—'}</span></td>
+        <td style="max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.82rem;">${w.reason}</td>
+        <td style="white-space:nowrap;font-size:.8rem;">${fmtDate(w.createdAt)}</td>
+        <td>${w.anonymous?'<i class="fas fa-check-circle" style="color:var(--green);"></i>':'<i class="fas fa-times-circle" style="color:var(--gray-400);"></i>'}</td>
+        <td><span class="status-pill ${PILL[w.status]||'pill-pending'}">${w.status}</span></td>
+        <td>${statusBtn(w.status,w.id,'cc_welfare_requests')}</td>
+      </tr>`).join('')
+    : `<tr><td colspan="8" style="text-align:center;padding:24px;color:var(--text-muted);">No welfare requests found.</td></tr>`;
+}
+
+function renderReportsTable(data, filter='all', query='') {
+  let list = [...data].sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
+  if (filter !== 'all') list = list.filter(r=>r.status===filter||r.category===filter);
+  if (query) list = list.filter(r=>(r.category+r.description+r.status+r.location).toLowerCase().includes(query.toLowerCase()));
+  document.getElementById('reportsTbody').innerHTML = list.length
+    ? list.map(r=>`<tr>
+        <td style="font-size:.78rem;color:var(--text-muted);">#${r.id}</td>
+        <td><strong>${r.category}</strong></td>
+        <td><span style="color:${SEV_COLOR[r.severity]||'inherit'};font-weight:700;font-size:.8rem;">${r.severity||'—'}</span></td>
+        <td style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.82rem;">${r.description}</td>
+        <td style="font-size:.8rem;">${r.location||'—'}</td>
+        <td style="white-space:nowrap;font-size:.8rem;">${fmtDate(r.createdAt)}</td>
+        <td>${r.anonymous?'<i class="fas fa-check-circle" style="color:var(--green);"></i>':'<i class="fas fa-times-circle" style="color:var(--gray-400);"></i>'}</td>
+        <td><span class="status-pill ${PILL[r.status]||'pill-pending'}">${r.status}</span></td>
+        <td>${statusBtn(r.status,r.id,'cc_reports')}</td>
+      </tr>`).join('')
+    : `<tr><td colspan="9" style="text-align:center;padding:24px;color:var(--text-muted);">No reports found.</td></tr>`;
+}
+
+/* ── Bootstrap ──────────────────────────────────────── */
+document.addEventListener('DOMContentLoaded', () => {
+  const user = Store.get('cc_user') || {
+    uid: 'demo-admin',
+    email: 'admin@campuscare.demo',
+    name: 'Demo Admin',
+    role: 'admin',
+    studentId: 'ADMIN-DEMO',
+    demoMode: true,
+    loginAt: new Date().toISOString(),
+  };
+  Store.set('cc_user', user);
+  document.getElementById('adminName').textContent = user.name || 'Admin';
+
+  refreshData();
+
+  // Tab switching via sidebar
+  document.querySelectorAll('.s-link[data-tab]').forEach(btn => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  });
+
+  // Tab switching via "view all" buttons
+  document.querySelectorAll('[data-tab-switch]').forEach(btn => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tabSwitch));
+  });
+
+  // SOS search + filter
+  document.getElementById('sosSearch').addEventListener('input', function() {
+    const f = document.querySelector('[data-filter-sos].active')?.dataset.filterSos || 'all';
+    renderSOSTable(Store.get('cc_sos_history',[]), f, this.value);
+  });
+  document.querySelectorAll('[data-filter-sos]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-filter-sos]').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      const q = document.getElementById('sosSearch').value;
+      renderSOSTable(Store.get('cc_sos_history',[]), btn.dataset.filterSos, q);
+    });
+  });
+
+  // Welfare search + filter
+  document.getElementById('welfareSearch').addEventListener('input', function() {
+    const f = document.querySelector('[data-filter-welfare].active')?.dataset.filterWelfare || 'all';
+    renderWelfareTable(Store.get('cc_welfare_requests',[]), f, this.value);
+  });
+  document.querySelectorAll('[data-filter-welfare]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-filter-welfare]').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      const q = document.getElementById('welfareSearch').value;
+      renderWelfareTable(Store.get('cc_welfare_requests',[]), btn.dataset.filterWelfare, q);
+    });
+  });
+
+  // Reports search + filter
+  document.getElementById('reportsSearch').addEventListener('input', function() {
+    const f = document.querySelector('[data-filter-report].active')?.dataset.filterReport || 'all';
+    renderReportsTable(Store.get('cc_reports',[]), f, this.value);
+  });
+  document.querySelectorAll('[data-filter-report]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-filter-report]').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      const q = document.getElementById('reportsSearch').value;
+      renderReportsTable(Store.get('cc_reports',[]), btn.dataset.filterReport, q);
+    });
+  });
+});
+</script>
+</body>
+</html>

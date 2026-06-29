@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<!--
+  CampusCare — welfare.html
+  Purpose: Welfare request submission page. Students can request Medical,
+  Food, Financial, Accommodation, Counselling, or Other support.
+  All submissions are saved to localStorage for demo purposes.
+-->
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welfare Request — CampusCare</title>
+  <link rel="icon" type="image/png" href="https://www.image2url.com/r2/default/images/1782668249030-e024aab3-a032-416f-8cac-4a9b6c787738.jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="pageLoader" class="page-loader">
+  <img src="https://www.image2url.com/r2/default/images/1782668249030-e024aab3-a032-416f-8cac-4a9b6c787738.jpeg" alt="" style="height:48px;border-radius:10px;" />
+  <div class="spinner dark"></div>
+</div>
+
+<nav class="navbar">
+  <div class="container">
+    <a class="navbar-brand" href="dashboard.html">
+      <img src="https://www.image2url.com/r2/default/images/1782668249030-e024aab3-a032-416f-8cac-4a9b6c787738.jpeg" alt="CampusCare Logo" />
+      <span class="brand-name">Campus<span>Care</span></span>
+    </a>
+    <ul class="navbar-nav">
+      <li><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+      <li><a class="nav-link active" href="welfare.html">Welfare</a></li>
+      <li><a class="nav-link" href="report.html">Report</a></li>
+      <li><a class="nav-link" href="sos.html" style="color:var(--red);font-weight:700;"><i class="fas fa-exclamation-circle"></i> SOS</a></li>
+    </ul>
+    <div class="navbar-actions">
+      <button class="theme-toggle"><i class="fas fa-moon"></i></button>
+      <div id="navUserChip"></div>
+      <button class="btn btn-ghost btn-sm" data-logout><i class="fas fa-sign-out-alt"></i></button>
+    </div>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-nav">
+  <a class="nav-link" href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a>
+  <a class="nav-link" href="sos.html"><i class="fas fa-exclamation-circle"></i> Emergency SOS</a>
+  <a class="nav-link active" href="welfare.html"><i class="fas fa-hands-helping"></i> Welfare Request</a>
+  <a class="nav-link" href="report.html"><i class="fas fa-flag"></i> Report Issue</a>
+  <button class="theme-toggle" style="width:auto;padding:10px 16px;border-radius:8px;justify-content:flex-start;gap:10px;font-size:.9rem;font-weight:600;"><i class="fas fa-moon"></i> Toggle Dark Mode</button>
+  <button class="btn btn-ghost" data-logout><i class="fas fa-sign-out-alt"></i> Logout</button>
+</div>
+
+<main style="background:var(--gray-50);min-height:calc(100vh - var(--nav-h));padding-bottom:60px;">
+  <div class="form-page-layout">
+
+    <!-- Page Header -->
+    <div class="page-header fade-in-up">
+      <div style="display:inline-flex;align-items:center;gap:8px;background:var(--green-light);color:var(--green);padding:5px 14px;border-radius:999px;font-size:.78rem;font-weight:700;margin-bottom:14px;letter-spacing:.06em;">
+        <i class="fas fa-hands-helping"></i> WELFARE SUPPORT
+      </div>
+      <h1>Request Welfare Support</h1>
+      <p style="color:var(--text-muted);font-size:1rem;margin-top:6px;">Select the type of support you need and describe your situation. Your request goes directly to the student welfare office.</p>
+    </div>
+
+    <!-- Info Banner -->
+    <div style="background:var(--blue-light);border-radius:var(--radius);padding:14px 18px;display:flex;gap:12px;align-items:flex-start;margin-bottom:28px;" class="fade-in-up">
+      <i class="fas fa-info-circle" style="color:var(--blue);margin-top:2px;flex-shrink:0;"></i>
+      <div style="font-size:.88rem;color:var(--blue);">
+        <strong>Confidential:</strong> Your welfare request is seen only by trained welfare officers. You may also choose to submit anonymously below.
+      </div>
+    </div>
+
+    <!-- Welfare Form -->
+    <div class="card fade-in-up">
+      <div class="card-body">
+        <form id="welfareForm" novalidate>
+
+          <!-- Support Type -->
+          <div class="form-group">
+            <label class="form-label">Support Type <span style="color:var(--red);">*</span></label>
+            <div class="type-grid" id="welfareTypeGrid">
+              <button type="button" class="type-btn" data-type="Medical Support">
+                <i class="fas fa-heartbeat" style="color:#FF3B30;"></i> Medical
+              </button>
+              <button type="button" class="type-btn" data-type="Food Support">
+                <i class="fas fa-utensils" style="color:#FF9F0A;"></i> Food
+              </button>
+              <button type="button" class="type-btn" data-type="Financial Assistance">
+                <i class="fas fa-money-bill-wave" style="color:#00C853;"></i> Financial
+              </button>
+              <button type="button" class="type-btn" data-type="Accommodation">
+                <i class="fas fa-home" style="color:#0A84FF;"></i> Accommodation
+              </button>
+              <button type="button" class="type-btn" data-type="Counselling">
+                <i class="fas fa-brain" style="color:#9333EA;"></i> Counselling
+              </button>
+              <button type="button" class="type-btn" data-type="Other">
+                <i class="fas fa-ellipsis-h" style="color:#64748B;"></i> Other
+              </button>
+            </div>
+            <span class="form-error" id="typeError" style="display:none;">Please select a support type.</span>
+          </div>
+
+          <!-- Urgency Level -->
+          <div class="form-group">
+            <label class="form-label" for="urgency">Urgency Level <span style="color:var(--red);">*</span></label>
+            <select id="urgency" class="form-control" data-required>
+              <option value="">Select urgency…</option>
+              <option value="Low">Low — Can wait a few days</option>
+              <option value="Medium">Medium — Needed within 24–48 hours</option>
+              <option value="High">High — Needed today</option>
+              <option value="Critical">Critical — Immediate attention required</option>
+            </select>
+            <span class="form-error">Please select an urgency level.</span>
+          </div>
+
+          <!-- Reason -->
+          <div class="form-group">
+            <label class="form-label" for="reason">Describe Your Situation <span style="color:var(--red);">*</span></label>
+            <textarea
+              id="reason"
+              class="form-control"
+              rows="5"
+              placeholder="Explain what you need and why. The more detail you provide, the faster the welfare team can help you…"
+              data-required></textarea>
+            <div style="display:flex;justify-content:flex-end;margin-top:4px;">
+              <span id="charCount" style="font-size:.75rem;color:var(--text-muted);">0 / 500</span>
+            </div>
+            <span class="form-error">Please describe your situation.</span>
+          </div>
+
+          <!-- Additional Details (conditional) -->
+          <div id="extraFields" style="display:none;">
+            <div class="form-group">
+              <label class="form-label" for="contactPref">Preferred Contact Method</label>
+              <select id="contactPref" class="form-control">
+                <option value="Phone">Phone Call</option>
+                <option value="Email">Email</option>
+                <option value="In-Person">In-Person Visit</option>
+                <option value="WhatsApp">WhatsApp</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Anonymous -->
+          <div class="form-group">
+            <label class="form-check" style="margin-bottom:0;">
+              <input type="checkbox" id="anonymousCheck" />
+              <span style="font-size:.9rem;color:var(--text);">
+                <strong>Submit anonymously</strong> — your name and ID won't be shared with welfare officers
+              </span>
+            </label>
+          </div>
+
+          <!-- Consent -->
+          <div class="form-group">
+            <label class="form-check">
+              <input type="checkbox" id="consentCheck" />
+              <span style="font-size:.88rem;color:var(--text-muted);">I consent to this information being used solely for welfare support purposes by the student welfare office.</span>
+            </label>
+          </div>
+
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <button type="submit" class="btn btn-green btn-lg" id="submitWelfareBtn" style="flex:1;min-width:200px;">
+              <span id="welfareBtnText"><i class="fas fa-paper-plane"></i> Submit Welfare Request</span>
+              <span id="welfareSpinner" class="spinner d-none"></span>
+            </button>
+            <button type="button" class="btn btn-ghost btn-lg" onclick="history.back()">
+              Cancel
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+
+    <!-- My Welfare History -->
+    <div class="card" style="margin-top:32px;" id="welfareHistory">
+      <div class="card-body">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+          <h3 style="color:var(--text);font-size:1rem;">My Welfare Requests</h3>
+          <span id="welfareHistoryCount" style="font-size:.82rem;color:var(--text-muted);"></span>
+        </div>
+        <div id="welfareHistoryList"></div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="footer" style="padding:24px 0;">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:none;padding:0;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <img src="https://www.image2url.com/r2/default/images/1782668249030-e024aab3-a032-416f-8cac-4a9b6c787738.jpeg" alt="" style="height:28px;border-radius:5px;" />
+        <span>© 2026 CampusCare</span>
+      </div>
+      <span>Student Welfare & Emergency Platform</span>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  requireAuth();
+
+  let selectedType = '';
+
+  // Type button selection
+  document.querySelectorAll('#welfareTypeGrid .type-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#welfareTypeGrid .type-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      selectedType = btn.dataset.type;
+      document.getElementById('typeError').style.display = 'none';
+
+      // Show extra fields for certain types
+      const showExtra = ['Medical Support', 'Financial Assistance', 'Counselling'].includes(selectedType);
+      document.getElementById('extraFields').style.display = showExtra ? 'block' : 'none';
+    });
+  });
+
+  // Character count
+  const reasonEl = document.getElementById('reason');
+  const charCount = document.getElementById('charCount');
+  reasonEl.addEventListener('input', () => {
+    const len = reasonEl.value.length;
+    charCount.textContent = `${len} / 500`;
+    charCount.style.color = len > 450 ? 'var(--red)' : 'var(--text-muted)';
+    if (len > 500) reasonEl.value = reasonEl.value.slice(0, 500);
+  });
+
+  // Form submit
+  document.getElementById('welfareForm').addEventListener('submit', async e => {
+    e.preventDefault();
+
+    let valid = true;
+    if (!selectedType) {
+      document.getElementById('typeError').style.display = 'block';
+      valid = false;
+    }
+    const urgency = document.getElementById('urgency');
+    const reason  = document.getElementById('reason');
+    if (!urgency.value) { Validator.setError(urgency, 'Select urgency.'); valid = false; }
+    if (!reason.value.trim()) { Validator.setError(reason, 'Describe your situation.'); valid = false; }
+    if (!document.getElementById('consentCheck').checked) {
+      Toast.show('Please consent to the data usage policy.', 'warning');
+      valid = false;
+    }
+    if (!valid) return;
+
+    const btn    = document.getElementById('submitWelfareBtn');
+    const text   = document.getElementById('welfareBtnText');
+    const spin   = document.getElementById('welfareSpinner');
+    btn.disabled = true;
+    text.classList.add('d-none');
+    spin.classList.remove('d-none');
+
+    await new Promise(r => setTimeout(r, 1200));
+
+    const record = {
+      type:        selectedType,
+      urgency:     urgency.value,
+      reason:      reason.value.trim(),
+      contactPref: document.getElementById('contactPref')?.value || 'Phone',
+      anonymous:   document.getElementById('anonymousCheck').checked,
+      status:      'Pending',
+    };
+
+    Store.push('cc_welfare_requests', record);
+    renderHistory();
+
+    // Reset
+    btn.disabled = false;
+    text.classList.remove('d-none');
+    spin.classList.add('d-none');
+    document.querySelectorAll('#welfareTypeGrid .type-btn').forEach(b => b.classList.remove('selected'));
+    selectedType = '';
+    e.target.reset();
+    charCount.textContent = '0 / 500';
+
+    Toast.show('Welfare request submitted! The welfare team will respond within 24 hours.', 'success', 5000);
+    document.getElementById('welfareHistory').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  function renderHistory() {
+    const list  = Store.get('cc_welfare_requests', []);
+    const el    = document.getElementById('welfareHistoryList');
+    const count = document.getElementById('welfareHistoryCount');
+    count.textContent = `${list.length} request${list.length !== 1 ? 's' : ''}`;
+
+    if (!list.length) {
+      el.innerHTML = `<div class="flex-center" style="padding:24px;flex-direction:column;gap:8px;color:var(--text-muted);">
+        <i class="fas fa-inbox" style="font-size:2rem;opacity:.3;"></i>
+        <p style="font-size:.88rem;margin:0;">No welfare requests yet.</p>
+      </div>`;
+      return;
+    }
+
+    const pillMap = { Pending:'pill-pending', Review:'pill-review', Resolved:'pill-resolved', Active:'pill-active' };
+    const urgencyColor = { Low:'var(--green)', Medium:'var(--amber)', High:'var(--red)', Critical:'var(--red)' };
+
+    el.innerHTML = `<div style="overflow-x:auto;"><table class="data-table">
+      <thead><tr><th>Type</th><th>Urgency</th><th>Date</th><th>Anonymous</th><th>Status</th></tr></thead>
+      <tbody>${list.map(r => `
+        <tr>
+          <td>
+            <strong>${r.type}</strong>
+            <div style="font-size:.78rem;color:var(--text-muted);margin-top:2px;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${r.reason}</div>
+          </td>
+          <td><span style="color:${urgencyColor[r.urgency]||'var(--text-muted)'};font-weight:600;font-size:.82rem;">${r.urgency || '—'}</span></td>
+          <td style="white-space:nowrap;">${fmtDate(r.createdAt)}</td>
+          <td>${r.anonymous ? '<i class="fas fa-check-circle" style="color:var(--green);"></i>' : '<i class="fas fa-times-circle" style="color:var(--gray-400);"></i>'}</td>
+          <td><span class="status-pill ${pillMap[r.status]||'pill-pending'}">${r.status}</span></td>
+        </tr>`).join('')}
+      </tbody>
+    </table></div>`;
+  }
+
+  renderHistory();
+});
+</script>
+</body>
+</html>

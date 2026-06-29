@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<!--
+  CampusCare — report.html
+  Purpose: Issue reporting page. Students can report Harassment, Security,
+  Health, Electricity, Water, Academic, or Other campus issues.
+  Supports anonymous submissions and image upload (UI only).
+  All reports are saved to localStorage.
+-->
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Report Issue — CampusCare</title>
+  <link rel="icon" type="image/png" href="https://www.image2url.com/r2/default/images/1782668249030-e024aab3-a032-416f-8cac-4a9b6c787738.jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="pageLoader" class="page-loader">
+  <img src="https://www.image2url.com/r2/default/images/1782668249030-e024aab3-a032-416f-8cac-4a9b6c787738.jpeg" alt="" style="height:48px;border-radius:10px;" />
+  <div class="spinner dark"></div>
+</div>
+
+<nav class="navbar">
+  <div class="container">
+    <a class="navbar-brand" href="dashboard.html">
+      <img src="https://www.image2url.com/r2/default/images/1782668249030-e024aab3-a032-416f-8cac-4a9b6c787738.jpeg" alt="CampusCare Logo" />
+      <span class="brand-name">Campus<span>Care</span></span>
+    </a>
+    <ul class="navbar-nav">
+      <li><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+      <li><a class="nav-link" href="welfare.html">Welfare</a></li>
+      <li><a class="nav-link active" href="report.html">Report</a></li>
+      <li><a class="nav-link" href="sos.html" style="color:var(--red);font-weight:700;"><i class="fas fa-exclamation-circle"></i> SOS</a></li>
+    </ul>
+    <div class="navbar-actions">
+      <button class="theme-toggle"><i class="fas fa-moon"></i></button>
+      <div id="navUserChip"></div>
+      <button class="btn btn-ghost btn-sm" data-logout><i class="fas fa-sign-out-alt"></i></button>
+    </div>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-nav">
+  <a class="nav-link" href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a>
+  <a class="nav-link" href="sos.html"><i class="fas fa-exclamation-circle"></i> Emergency SOS</a>
+  <a class="nav-link" href="welfare.html"><i class="fas fa-hands-helping"></i> Welfare Request</a>
+  <a class="nav-link active" href="report.html"><i class="fas fa-flag"></i> Report Issue</a>
+  <button class="theme-toggle" style="width:auto;padding:10px 16px;border-radius:8px;justify-content:flex-start;gap:10px;font-size:.9rem;font-weight:600;"><i class="fas fa-moon"></i> Toggle Dark Mode</button>
+  <button class="btn btn-ghost" data-logout><i class="fas fa-sign-out-alt"></i> Logout</button>
+</div>
+
+<main style="background:var(--gray-50);min-height:calc(100vh - var(--nav-h));padding-bottom:60px;">
+  <div class="form-page-layout">
+
+    <!-- Page Header -->
+    <div class="page-header fade-in-up">
+      <div style="display:inline-flex;align-items:center;gap:8px;background:#FFF3E0;color:var(--amber);padding:5px 14px;border-radius:999px;font-size:.78rem;font-weight:700;margin-bottom:14px;letter-spacing:.06em;">
+        <i class="fas fa-flag"></i> ISSUE REPORTING
+      </div>
+      <h1>Report a Campus Issue</h1>
+      <p style="color:var(--text-muted);margin-top:6px;">Report problems you've witnessed or experienced on campus. You can choose to remain anonymous. All reports are reviewed by campus management.</p>
+    </div>
+
+    <!-- Anonymous Banner -->
+    <div id="anonBanner" style="background:var(--gray-100);border-radius:var(--radius);padding:14px 18px;display:flex;gap:12px;align-items:center;margin-bottom:28px;transition:background .3s;" class="fade-in-up">
+      <i class="fas fa-user-secret" style="font-size:1.4rem;color:var(--text-muted);"></i>
+      <div style="font-size:.88rem;color:var(--text-muted);">
+        <strong>Anonymous mode is off.</strong> Your name and student ID will be attached to this report unless you enable anonymous mode below.
+      </div>
+    </div>
+
+    <!-- Report Form -->
+    <div class="card fade-in-up">
+      <div class="card-body">
+        <form id="reportForm" novalidate>
+
+          <!-- Category -->
+          <div class="form-group">
+            <label class="form-label">Issue Category <span style="color:var(--red);">*</span></label>
+            <div class="type-grid" id="reportCatGrid">
+              <button type="button" class="type-btn" data-cat="Harassment">
+                <i class="fas fa-user-slash" style="color:#FF3B30;"></i> Harassment
+              </button>
+              <button type="button" class="type-btn" data-cat="Security">
+                <i class="fas fa-shield-alt" style="color:#FF9F0A;"></i> Security
+              </button>
+              <button type="button" class="type-btn" data-cat="Health">
+                <i class="fas fa-hospital" style="color:#00C853;"></i> Health
+              </button>
+              <button type="button" class="type-btn" data-cat="Electricity">
+                <i class="fas fa-bolt" style="color:#FFD60A;"></i> Electricity
+              </button>
+              <button type="button" class="type-btn" data-cat="Water">
+                <i class="fas fa-tint" style="color:#0A84FF;"></i> Water
+              </button>
+              <button type="button" class="type-btn" data-cat="Academic">
+                <i class="fas fa-graduation-cap" style="color:#9333EA;"></i> Academic
+              </button>
+              <button type="button" class="type-btn" data-cat="Infrastructure">
+                <i class="fas fa-tools" style="color:#64748B;"></i> Infrastructure
+              </button>
+              <button type="button" class="type-btn" data-cat="Other">
+                <i class="fas fa-ellipsis-h" style="color:#64748B;"></i> Other
+              </button>
+            </div>
+            <span class="form-error" id="catError" style="display:none;">Please select a category.</span>
+          </div>
+
+          <!-- Severity -->
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="severity">Severity <span style="color:var(--red);">*</span></label>
+              <select id="severity" class="form-control" data-required>
+                <option value="">Select severity…</option>
+                <option value="Low">Low — Minor inconvenience</option>
+                <option value="Medium">Medium — Affects daily activity</option>
+                <option value="High">High — Health or safety risk</option>
+                <option value="Critical">Critical — Immediate danger</option>
+              </select>
+              <span class="form-error">Select severity level.</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="location">Location on Campus</label>
+              <div class="input-icon-wrap">
+                <i class="fas fa-map-marker-alt input-icon"></i>
+                <input type="text" id="location" class="form-control" placeholder="e.g. Library Block, Hostel A…" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div class="form-group">
+            <label class="form-label" for="description">Description <span style="color:var(--red);">*</span></label>
+            <textarea
+              id="description"
+              class="form-control"
+              rows="5"
+              placeholder="Describe the issue in detail. Include dates, times, and any other relevant information that could help campus management address the problem…"
+              data-required></textarea>
+            <div style="display:flex;justify-content:space-between;margin-top:4px;">
+              <span style="font-size:.75rem;color:var(--text-muted);">Be as specific as possible for faster resolution.</span>
+              <span id="descCount" style="font-size:.75rem;color:var(--text-muted);">0 / 600</span>
+            </div>
+            <span class="form-error">Please describe the issue.</span>
+          </div>
+
+          <!-- Incident Date -->
+          <div class="form-group">
+            <label class="form-label" for="incidentDate">Date of Incident (optional)</label>
+            <div class="input-icon-wrap">
+              <i class="fas fa-calendar input-icon"></i>
+              <input type="date" id="incidentDate" class="form-control" />
+            </div>
+          </div>
+
+          <!-- Image Upload (UI only) -->
+          <div class="form-group">
+            <label class="form-label">Attach Evidence (optional)</label>
+            <div class="upload-area" id="uploadArea" tabindex="0" role="button" aria-label="Upload image">
+              <i class="fas fa-cloud-upload-alt"></i>
+              <strong>Click to upload or drag & drop</strong>
+              <span>Images or documents (PNG, JPG, PDF — max 5MB)</span>
+              <small style="color:var(--blue);">UI only — no actual upload in this demo</small>
+            </div>
+            <div id="uploadPreview" style="margin-top:10px;display:none;">
+              <div style="display:flex;align-items:center;gap:10px;background:var(--green-light);border-radius:var(--radius-sm);padding:10px 14px;">
+                <i class="fas fa-file-image" style="color:var(--green);"></i>
+                <span id="uploadFileName" style="font-size:.88rem;color:var(--green);font-weight:600;"></span>
+                <button type="button" id="removeUpload" style="margin-left:auto;background:none;border:none;color:var(--red);cursor:pointer;"><i class="fas fa-times"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Anonymous Toggle -->
+          <div style="background:var(--gray-100);border-radius:var(--radius);padding:16px;margin-bottom:20px;">
+            <label class="form-check" style="align-items:flex-start;gap:14px;">
+              <input type="checkbox" id="reportAnon" style="margin-top:3px;" />
+              <div>
+                <div style="font-weight:700;color:var(--text);margin-bottom:4px;font-size:.9rem;">
+                  <i class="fas fa-user-secret" style="margin-right:6px;"></i>Submit Anonymously
+                </div>
+                <div style="font-size:.82rem;color:var(--text-muted);">When enabled, your student ID and name are removed from this report. Campus management can only see the issue content.</div>
+              </div>
+            </label>
+          </div>
+
+          <!-- Consent -->
+          <div class="form-group">
+            <label class="form-check">
+              <input type="checkbox" id="reportConsent" />
+              <span style="font-size:.88rem;color:var(--text-muted);">I confirm this report is truthful to the best of my knowledge.</span>
+            </label>
+          </div>
+
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <button type="submit" class="btn btn-primary btn-lg" id="submitReportBtn" style="flex:1;min-width:200px;">
+              <span id="reportBtnText"><i class="fas fa-flag"></i> Submit Report</span>
+              <span id="reportSpinner" class="spinner d-none"></span>
+            </button>
+            <button type="button" class="btn btn-ghost btn-lg" onclick="history.back()">Cancel</button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+
+    <!-- My Reports History -->
+    <div class="card" style="margin-top:32px;">
+      <div class="card-body">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+          <h3 style="color:var(--text);font-size:1rem;">My Reports</h3>
+          <span id="reportsCount" style="font-size:.82rem;color:var(--text-muted);"></span>
+        </div>
+        <div id="reportsHistoryList"></div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="footer" style="padding:24px 0;">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:none;padding:0;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <img src="https://www.image2url.com/r2/default/images/1782668249030-e024aab3-a032-416f-8cac-4a9b6c787738.jpeg" alt="" style="height:28px;border-radius:5px;" />
+        <span>© 2026 CampusCare</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  requireAuth();
+
+  let selectedCat  = '';
+  let uploadedFile = null;
+
+  // Category selection
+  document.querySelectorAll('#reportCatGrid .type-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#reportCatGrid .type-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      selectedCat = btn.dataset.cat;
+      document.getElementById('catError').style.display = 'none';
+    });
+  });
+
+  // Character count
+  const descEl   = document.getElementById('description');
+  const descCount = document.getElementById('descCount');
+  descEl.addEventListener('input', () => {
+    const len = descEl.value.length;
+    descCount.textContent = `${len} / 600`;
+    descCount.style.color = len > 540 ? 'var(--red)' : 'var(--text-muted)';
+    if (len > 600) descEl.value = descEl.value.slice(0, 600);
+  });
+
+  // Anonymous toggle — update banner
+  document.getElementById('reportAnon').addEventListener('change', function() {
+    const banner = document.getElementById('anonBanner');
+    if (this.checked) {
+      banner.style.background = 'var(--green-light)';
+      banner.innerHTML = `<i class="fas fa-user-secret" style="font-size:1.4rem;color:var(--green);"></i>
+        <div style="font-size:.88rem;color:var(--green);">
+          <strong>Anonymous mode is ON.</strong> Your name and student ID will NOT be attached to this report.
+        </div>`;
+    } else {
+      banner.style.background = 'var(--gray-100)';
+      banner.innerHTML = `<i class="fas fa-user-secret" style="font-size:1.4rem;color:var(--text-muted);"></i>
+        <div style="font-size:.88rem;color:var(--text-muted);">
+          <strong>Anonymous mode is off.</strong> Your name and student ID will be attached to this report unless you enable anonymous mode below.
+        </div>`;
+    }
+  });
+
+  // Upload area
+  const uploadArea = document.getElementById('uploadArea');
+  uploadArea.addEventListener('click', () => {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = 'image/*,.pdf';
+    input.onchange = e => handleFile(e.target.files[0]);
+    input.click();
+  });
+  uploadArea.addEventListener('dragover', e => { e.preventDefault(); uploadArea.style.borderColor = 'var(--blue)'; });
+  uploadArea.addEventListener('dragleave', () => { uploadArea.style.borderColor = ''; });
+  uploadArea.addEventListener('drop', e => {
+    e.preventDefault();
+    uploadArea.style.borderColor = '';
+    if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+  });
+
+  function handleFile(file) {
+    if (!file) return;
+    uploadedFile = file;
+    document.getElementById('uploadFileName').textContent = file.name;
+    document.getElementById('uploadPreview').style.display = 'block';
+    uploadArea.style.display = 'none';
+    Toast.show(`File "${file.name}" attached (demo — not actually uploaded).`, 'info');
+  }
+
+  document.getElementById('removeUpload').addEventListener('click', () => {
+    uploadedFile = null;
+    document.getElementById('uploadPreview').style.display = 'none';
+    uploadArea.style.display = 'block';
+  });
+
+  // Set today as default incident date
+  document.getElementById('incidentDate').value = new Date().toISOString().split('T')[0];
+
+  // Form submit
+  document.getElementById('reportForm').addEventListener('submit', async e => {
+    e.preventDefault();
+
+    let valid = true;
+    if (!selectedCat) { document.getElementById('catError').style.display = 'block'; valid = false; }
+    const severity = document.getElementById('severity');
+    const desc     = document.getElementById('description');
+    if (!severity.value) { Validator.setError(severity, 'Select severity.'); valid = false; }
+    if (!desc.value.trim()) { Validator.setError(desc, 'Describe the issue.'); valid = false; }
+    if (!document.getElementById('reportConsent').checked) {
+      Toast.show('Please confirm the report is truthful.', 'warning');
+      valid = false;
+    }
+    if (!valid) return;
+
+    const btn  = document.getElementById('submitReportBtn');
+    const text = document.getElementById('reportBtnText');
+    const spin = document.getElementById('reportSpinner');
+    btn.disabled = true;
+    text.classList.add('d-none');
+    spin.classList.remove('d-none');
+
+    await new Promise(r => setTimeout(r, 1300));
+
+    const record = {
+      category:     selectedCat,
+      severity:     severity.value,
+      description:  desc.value.trim(),
+      location:     document.getElementById('location').value.trim(),
+      incidentDate: document.getElementById('incidentDate').value,
+      hasEvidence:  !!uploadedFile,
+      anonymous:    document.getElementById('reportAnon').checked,
+      status:       'Pending',
+    };
+
+    Store.push('cc_reports', record);
+    renderHistory();
+
+    btn.disabled = false;
+    text.classList.remove('d-none');
+    spin.classList.add('d-none');
+    document.querySelectorAll('#reportCatGrid .type-btn').forEach(b => b.classList.remove('selected'));
+    selectedCat  = '';
+    uploadedFile = null;
+    document.getElementById('uploadPreview').style.display = 'none';
+    uploadArea.style.display = 'block';
+    e.target.reset();
+    descCount.textContent = '0 / 600';
+    document.getElementById('incidentDate').value = new Date().toISOString().split('T')[0];
+
+    Toast.show('Report submitted! Campus management has been notified.', 'success', 5000);
+  });
+
+  function renderHistory() {
+    const list   = Store.get('cc_reports', []);
+    const el     = document.getElementById('reportsHistoryList');
+    const count  = document.getElementById('reportsCount');
+    count.textContent = `${list.length} report${list.length !== 1 ? 's' : ''}`;
+
+    if (!list.length) {
+      el.innerHTML = `<div class="flex-center" style="padding:24px;flex-direction:column;gap:8px;color:var(--text-muted);">
+        <i class="fas fa-flag" style="font-size:2rem;opacity:.3;"></i>
+        <p style="font-size:.88rem;margin:0;">No reports submitted yet.</p>
+      </div>`;
+      return;
+    }
+
+    const pillMap  = { Pending:'pill-pending', Active:'pill-active', Review:'pill-review', Resolved:'pill-resolved' };
+    const sevColor = { Low:'var(--green)', Medium:'var(--amber)', High:'var(--red)', Critical:'var(--red)' };
+
+    el.innerHTML = `<div style="overflow-x:auto;"><table class="data-table">
+      <thead><tr><th>Category</th><th>Severity</th><th>Location</th><th>Date</th><th>Anon</th><th>Status</th></tr></thead>
+      <tbody>${list.map(r => `
+        <tr>
+          <td>
+            <strong>${r.category}</strong>
+            <div style="font-size:.76rem;color:var(--text-muted);max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${r.description}</div>
+          </td>
+          <td><span style="color:${sevColor[r.severity]||'var(--text)'};font-weight:700;font-size:.82rem;">${r.severity || '—'}</span></td>
+          <td style="font-size:.82rem;">${r.location || '—'}</td>
+          <td style="white-space:nowrap;font-size:.82rem;">${fmtDate(r.createdAt)}</td>
+          <td>${r.anonymous ? '<i class="fas fa-check-circle" style="color:var(--green);"></i>' : '<i class="fas fa-times-circle" style="color:var(--gray-400);"></i>'}</td>
+          <td><span class="status-pill ${pillMap[r.status]||'pill-pending'}">${r.status}</span></td>
+        </tr>`).join('')}
+      </tbody>
+    </table></div>`;
+  }
+
+  renderHistory();
+});
+</script>
+</body>
+</html>

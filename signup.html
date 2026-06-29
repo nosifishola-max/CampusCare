@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<!--
+  CampusCare أ¢â‚¬â€‌ signup.html
+  Purpose: Demo-mode student registration.
+  3-step form collects personal, academic, and security info.
+  A mock authenticated profile is saved to localStorage.
+-->
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up أ¢â‚¬â€‌ CampusCare</title>
+  <link rel="icon" type="image/png" href="https://www.image2url.com/r2/default/images/1782668249030-e024aab3-a032-416f-8cac-4a9b6c787738.jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="pageLoader" class="page-loader">
+  <img src="https://www.image2url.com/r2/default/images/1782668249030-e024aab3-a032-416f-8cac-4a9b6c787738.jpeg" alt="" style="height:48px;border-radius:10px;" />
+  <div class="spinner dark"></div>
+</div>
+
+<nav class="navbar">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <img src="https://www.image2url.com/r2/default/images/1782668249030-e024aab3-a032-416f-8cac-4a9b6c787738.jpeg" alt="CampusCare Logo" />
+      <span class="brand-name">Campus<span>Care</span></span>
+    </a>
+    <div class="navbar-actions">
+      <button class="theme-toggle"><i class="fas fa-moon"></i></button>
+      <a class="btn btn-ghost btn-sm" href="login.html"><i class="fas fa-arrow-left"></i> Back to Login</a>
+    </div>
+  </div>
+</nav>
+
+<main class="auth-page" style="align-items:flex-start;padding-top:40px;">
+  <div class="auth-box fade-in-up" style="margin:auto;">
+    <div class="auth-logo">
+      <img src="https://www.image2url.com/r2/default/images/1782668249030-e024aab3-a032-416f-8cac-4a9b6c787738.jpeg" alt="CampusCare" />
+      <span class="brand-name">Campus<span>Care</span></span>
+    </div>
+    <h2>Create your account</h2>
+    <p class="auth-sub">Join thousands of students already protected by CampusCare</p>
+
+    <!-- Google Sign-Up (shortcut أ¢â‚¬â€‌ shown only on step 1) -->
+    <div id="googleSignupWrap">
+      <button class="google-btn" id="googleBtn" type="button">
+        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" />
+        Sign up with Google
+      </button>
+      <div class="auth-divider">or create account with email</div>
+    </div>
+
+    <!-- Step indicator -->
+    <div class="step-indicator" id="stepIndicator">
+      <div class="step-dot active" id="dot1"></div>
+      <div class="step-dot" id="dot2"></div>
+      <div class="step-dot" id="dot3"></div>
+    </div>
+
+    <form id="signupForm" novalidate>
+
+      <!-- أ¢â€‌â‚¬أ¢â€‌â‚¬ STEP 1 : Personal Info أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬ -->
+      <div id="step1">
+        <p style="font-size:.8rem;color:var(--blue);font-weight:600;margin-bottom:16px;">STEP 1 OF 3 أ¢â‚¬â€‌ Personal Information</p>
+
+        <div class="form-group">
+          <label class="form-label" for="fullName">Full Name <span style="color:var(--red);">*</span></label>
+          <div class="input-icon-wrap">
+            <i class="fas fa-user input-icon"></i>
+            <input type="text" id="fullName" class="form-control" placeholder="e.g. Adisa Bolaji" data-required />
+          </div>
+          <span class="form-error">Full name is required.</span>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="regStudentId">Student ID <span style="color:var(--red);">*</span></label>
+            <div class="input-icon-wrap">
+              <i class="fas fa-id-card input-icon"></i>
+              <input type="text" id="regStudentId" class="form-control" placeholder="2021/09CSC001" data-required />
+            </div>
+            <span class="form-error">Student ID is required.</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="level">Level <span style="color:var(--red);">*</span></label>
+            <select id="level" class="form-control" data-required>
+              <option value="">Select Level</option>
+              <option>100L</option><option>200L</option><option>300L</option>
+              <option>400L</option><option>500L</option><option>600L</option>
+              <option>Postgraduate</option>
+            </select>
+            <span class="form-error">Select your level.</span>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-primary btn-block" id="nextBtn1">
+          Continue <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+
+      <!-- أ¢â€‌â‚¬أ¢â€‌â‚¬ STEP 2 : Academic Info أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬ -->
+      <div id="step2" class="d-none">
+        <p style="font-size:.8rem;color:var(--blue);font-weight:600;margin-bottom:16px;">STEP 2 OF 3 أ¢â‚¬â€‌ Academic Information</p>
+
+        <div class="form-group">
+          <label class="form-label" for="faculty">Faculty <span style="color:var(--red);">*</span></label>
+          <select id="faculty" class="form-control" data-required>
+            <option value="">Select Faculty</option>
+            <option>Faculty of Natural and Applied Sciences</option>
+            <option>Faculty of Computing, Engineering & Technology</option>
+            <option>College of Health Sciences</option>
+            <option>Faculty of Humanities and Social Sciences</option>
+            <option>Faculty of Law</option>
+            <option>Faculty of Basic Medical Science</option>
+            <option>Faculty of Education</option>
+            <option>Faculty of Agriculture</option>
+            <option>Faculty of Management Sciences</option>
+          </select>
+          <span class="form-error">Select your faculty.</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="department">Department <span style="color:var(--red);">*</span></label>
+          <div class="input-icon-wrap">
+            <i class="fas fa-building input-icon"></i>
+            <input type="text" id="department" class="form-control" placeholder="e.g. Computer Science" data-required />
+          </div>
+          <span class="form-error">Department is required.</span>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="email">Email <span style="color:var(--red);">*</span></label>
+            <div class="input-icon-wrap">
+              <i class="fas fa-envelope input-icon"></i>
+              <input type="email" id="email" class="form-control" placeholder="you@student.edu.ng" data-required />
+            </div>
+            <span class="form-error">Valid email required.</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="phone">Phone Number <span style="color:var(--red);">*</span></label>
+            <div class="input-icon-wrap">
+              <i class="fas fa-phone input-icon"></i>
+              <input type="tel" id="phone" class="form-control" placeholder="080XXXXXXXX" data-required />
+            </div>
+            <span class="form-error">Phone number required.</span>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;">
+          <button type="button" class="btn btn-ghost" id="backBtn2"><i class="fas fa-arrow-left"></i> Back</button>
+          <button type="button" class="btn btn-primary" id="nextBtn2" style="flex:1;">Continue <i class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>
+
+      <!-- أ¢â€‌â‚¬أ¢â€‌â‚¬ STEP 3 : Password أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬ -->
+      <div id="step3" class="d-none">
+        <p style="font-size:.8rem;color:var(--blue);font-weight:600;margin-bottom:16px;">STEP 3 OF 3 أ¢â‚¬â€‌ Secure Your Account</p>
+
+        <div class="form-group">
+          <label class="form-label" for="regPassword">Password <span style="color:var(--red);">*</span></label>
+          <div class="input-icon-wrap">
+            <i class="fas fa-lock input-icon"></i>
+            <input type="password" id="regPassword" class="form-control" placeholder="Minimum 6 characters" data-required />
+            <i class="fas fa-eye toggle-pass"></i>
+          </div>
+          <!-- Strength bar -->
+          <div style="height:4px;border-radius:2px;background:var(--gray-200);margin-top:6px;">
+            <div id="pwStrengthFill" style="height:100%;border-radius:2px;width:0%;transition:width .3s,background .3s;"></div>
+          </div>
+          <span id="pwStrengthLabel" style="font-size:.75rem;color:var(--text-muted);margin-top:3px;display:block;"></span>
+          <span class="form-error">Password is required.</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="confirmPassword">Confirm Password <span style="color:var(--red);">*</span></label>
+          <div class="input-icon-wrap">
+            <i class="fas fa-lock input-icon"></i>
+            <input type="password" id="confirmPassword" class="form-control" placeholder="Re-enter password" data-required />
+            <i class="fas fa-eye toggle-pass"></i>
+          </div>
+          <span class="form-error" id="confirmErr">Passwords do not match.</span>
+        </div>
+
+        <label class="form-check" style="margin-bottom:20px;">
+          <input type="checkbox" id="agreeTerms" />
+          <span>I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></span>
+        </label>
+
+        <div style="display:flex;gap:10px;">
+          <button type="button" class="btn btn-ghost" id="backBtn3"><i class="fas fa-arrow-left"></i> Back</button>
+          <button type="submit" class="btn btn-primary" id="registerBtn" style="flex:1;">
+            <span id="regBtnText"><i class="fas fa-user-plus"></i> Create Account</span>
+            <span id="regSpinner" class="spinner d-none"></span>
+          </button>
+        </div>
+      </div>
+
+    </form>
+
+    <div class="auth-footer" style="margin-top:16px;">
+      Already have an account? <a href="login.html" style="font-weight:700;">Sign in</a>
+    </div>
+  </div>
+</main>
+
+<footer class="footer" style="padding:24px 0;">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:none;padding:0;">
+      <span>ط¢آ© 2026 CampusCare. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script src="firebase.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+  // أ¢â€‌â‚¬أ¢â€‌â‚¬ Step navigation أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬
+  let currentStep = 1;
+
+  function goToStep(n) {
+    [1, 2, 3].forEach(i => {
+      document.getElementById(`step${i}`).classList.toggle('d-none', i !== n);
+      const dot = document.getElementById(`dot${i}`);
+      dot.classList.remove('done', 'active');
+      if (i < n)      dot.classList.add('done');
+      else if (i === n) dot.classList.add('active');
+    });
+    // Hide Google button after step 1
+    document.getElementById('googleSignupWrap').style.display = n === 1 ? 'block' : 'none';
+    currentStep = n;
+  }
+
+  function validateStep(step) {
+    const fieldIds = {
+      1: ['fullName', 'regStudentId', 'level'],
+      2: ['faculty', 'department', 'email', 'phone'],
+      3: ['regPassword']
+    }[step];
+
+    let ok = true;
+    fieldIds.forEach(id => {
+      const f = document.getElementById(id);
+      if (!f.value.trim()) {
+        Validator.setError(f, 'This field is required.');
+        ok = false;
+      } else {
+        Validator.setError(f, '');
+      }
+    });
+
+    if (step === 2) {
+      const emailEl = document.getElementById('email');
+      if (emailEl.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value)) {
+        Validator.setError(emailEl, 'Enter a valid email address.');
+        ok = false;
+      }
+    }
+    return ok;
+  }
+
+  document.getElementById('nextBtn1').addEventListener('click', () => { if (validateStep(1)) goToStep(2); });
+  document.getElementById('nextBtn2').addEventListener('click', () => { if (validateStep(2)) goToStep(3); });
+  document.getElementById('backBtn2').addEventListener('click', () => goToStep(1));
+  document.getElementById('backBtn3').addEventListener('click', () => goToStep(2));
+
+  // أ¢â€‌â‚¬أ¢â€‌â‚¬ Password strength أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬
+  document.getElementById('regPassword').addEventListener('input', function () {
+    const v     = this.value;
+    let score   = 0;
+    if (v.length >= 6)          score++;
+    if (v.length >= 10)         score++;
+    if (/[A-Z]/.test(v))       score++;
+    if (/[0-9]/.test(v))       score++;
+    if (/[^A-Za-z0-9]/.test(v)) score++;
+
+    const fill  = document.getElementById('pwStrengthFill');
+    const label = document.getElementById('pwStrengthLabel');
+    const labels = ['', 'Very Weak', 'Weak', 'Fair', 'Good', 'Strong'];
+    const colors = ['', '#FF3B30', '#FF9F0A', '#FFD60A', '#0A84FF', '#00C853'];
+    const pct    = Math.min(score, 5);
+    fill.style.width      = `${pct * 20}%`;
+    fill.style.background = colors[pct];
+    label.textContent     = pct ? `Strength: ${labels[pct]}` : '';
+    label.style.color     = colors[pct];
+  });
+
+  // أ¢â€‌â‚¬أ¢â€‌â‚¬ Email/Password registration أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬
+  document.getElementById('signupForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!validateStep(3)) return;
+
+    const pwd     = document.getElementById('regPassword').value;
+    const confirm = document.getElementById('confirmPassword').value;
+
+    if (pwd !== confirm) {
+      Validator.setError(document.getElementById('confirmPassword'), 'Passwords do not match.');
+      return;
+    }
+    if (pwd.length < 6) {
+      Validator.setError(document.getElementById('regPassword'), 'Password must be at least 6 characters.');
+      return;
+    }
+    if (!document.getElementById('agreeTerms').checked) {
+      Toast.show('Please accept the Terms of Service.', 'warning');
+      return;
+    }
+
+    const btn  = document.getElementById('registerBtn');
+    const text = document.getElementById('regBtnText');
+    const spin = document.getElementById('regSpinner');
+    btn.disabled = true;
+    text.classList.add('d-none');
+    spin.classList.remove('d-none');
+
+    const email      = document.getElementById('email').value.trim();
+    const studentId  = document.getElementById('regStudentId').value.trim();
+    const name       = document.getElementById('fullName').value.trim();
+
+    const profile = createDemoSession({
+      studentId,
+      name,
+      email,
+      faculty:    document.getElementById('faculty').value,
+      department: document.getElementById('department').value.trim(),
+      level:      document.getElementById('level').value,
+      phone:      document.getElementById('phone').value.trim(),
+      role:       'student',
+    });
+
+    Store.set(`cc_profile_${studentId}`, profile);
+    Toast.show('Demo account created. Welcome to CampusCare!', 'success');
+    setTimeout(() => { location.href = 'dashboard.html'; }, 700);
+  });
+
+  // أ¢â€‌â‚¬أ¢â€‌â‚¬ Google Sign-Up أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬
+  document.getElementById('googleBtn').addEventListener('click', () => {
+    const btn = document.getElementById('googleBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<div class="spinner dark"></div> Starting demo...';
+
+    const profile = createDemoSession({
+      email: 'google.student@campuscare.demo',
+      name: 'Google Demo Student',
+      role: 'student',
+    });
+    Toast.show(`Welcome, ${profile.name}! Account ready.`, 'success');
+    setTimeout(() => { location.href = 'dashboard.html'; }, 700);
+  });
+
+});
+</script>
+</body>
+</html>
